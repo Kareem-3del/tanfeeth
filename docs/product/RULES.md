@@ -203,3 +203,17 @@ decided by another user. Every rule shown carries its version and article
 يُثبَّت سند سجل قديم إلا بإسناد قابل للمراجعة (معاينة ثم تثبيت ما تحدده أحكام
 الانتقال)، أو بتصنيف موثق يقرره مستخدم آخر. وكل قاعدة تُعرض بنسختها ومادتها.
 انظر `FR‑LAW‑001…065`.
+
+### R‑21 — The department is where a project starts / الإدارة هي منشأ المشروع
+
+A project is created from inside a department, and creating one is a grant the
+department gives its member — never a role. No role confers
+`competitions.create`; nobody holds permissions on their own, every person works
+from inside a department. A department may do more than one job (merged
+departments) and answers for each. Read a department's jobs with `doesJob()`,
+never `type ===`. See `FR‑HM‑027…029`.
+
+المشروع ينشأ من داخل إدارة، وإنشاؤه مفتاح تمنحه الإدارة لعضوها لا دور. لا دور
+يمنح `competitions.create`، ولا أحد يحمل صلاحيات منفردًا: كل شخص يعمل من داخل
+إدارة. وقد تقوم الإدارة بأكثر من دور (إدارات مدمجة) فتُسأل عن كلٍّ منها. انظر
+`FR‑HM‑027…029`.
