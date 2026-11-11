@@ -235,11 +235,19 @@ const DEPARTMENTS = [
 /* ── المهام المشتركة ───────────────────────────────────────────────────── */
 
 let people = null;
+
+/* «كل مستخدم يُضاف تحت إدارة» (10 نوفمبر): الخادم يرفض حسابًا بلا إدارة ما دام للجهة إدارات.
+   يُنشأ الحساب في أول إدارة نشطة، ثم ينقله الزرع إلى إدارته (transfer). */
+let homeDepartment;
+const homeDepartmentId = async () => {
+  if (homeDepartment === undefined) homeDepartment = (await call('GET', '/departments?status=active')).items?.[0]?.id ?? null;
+  return homeDepartment ?? undefined;
+};
 const ensureUser = async (spec) => {
   people ??= new Map((await call('GET', '/departments/assignable-users')).items.map((u) => [u.email.toLowerCase(), u]));
   const known = people.get(spec.email);
   if (known) return known.id;
-  const created = await call('POST', '/users', { email: spec.email, password: DEMO_PASSWORD, fullName: spec.fullName, title: spec.title });
+  const created = await call('POST', '/users', { email: spec.email, password: DEMO_PASSWORD, fullName: spec.fullName, title: spec.title, departmentId: await homeDepartmentId() });
   people.set(spec.email, { id: created.id, email: spec.email });
   console.log(`  + ${spec.fullName} <${spec.email}>`);
   return created.id;

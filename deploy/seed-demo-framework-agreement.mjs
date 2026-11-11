@@ -229,6 +229,8 @@ const approverToken = async () => {
     password: APPROVER_PASSWORD,
     fullName: 'مدير إدارة المشتريات التجريبي',
     title: 'معتمد أوامر الشراء',
+    /* لا حساب بلا إدارة ما دام للجهة إدارات (10 نوفمبر). */
+    departmentId: (await call('GET', '/departments?status=active')).items?.[0]?.id,
   });
   await call('POST', `/users/${user.id}/roles`, { roleId: role.id });
   console.log(`✓ معتمد جديد: ${APPROVER_EMAIL} — دور «${APPROVER_ROLE}»`);

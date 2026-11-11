@@ -144,10 +144,18 @@ const COMMITTEES = {
 
 const findUser = async (email) => (await call('GET', `/users?search=${encodeURIComponent(email)}&pageSize=5`)).items.find((u) => u.email === email);
 
+
+/* «كل مستخدم يُضاف تحت إدارة» (10 نوفمبر): الخادم يرفض حسابًا بلا إدارة ما دام للجهة إدارات.
+   يُنشأ الحساب في أول إدارة نشطة، ثم ينقله الزرع إلى إدارته (transfer). */
+let homeDepartment;
+const homeDepartmentId = async () => {
+  if (homeDepartment === undefined) homeDepartment = (await call('GET', '/departments?status=active')).items?.[0]?.id ?? null;
+  return homeDepartment ?? undefined;
+};
 async function ensureUser(spec) {
   const existing = await findUser(spec.email);
   if (existing) return existing;
-  await call('POST', '/users', { email: spec.email, password: DEMO_PASSWORD, fullName: spec.fullName, title: spec.title });
+  await call('POST', '/users', { email: spec.email, password: DEMO_PASSWORD, fullName: spec.fullName, title: spec.title, departmentId: await homeDepartmentId() });
   return findUser(spec.email);
 }
 
