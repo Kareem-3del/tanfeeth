@@ -579,6 +579,7 @@ alignment, government‑platform sync, **Arabic NLP**, and blockchain transparen
 ## 10. Non‑functional requirements (`NFR-01…08`)
 
 - **Security** — encryption at‑rest/in‑transit, strict RBAC, full audit logs,
+  - **Sign-in (ECC-2:2024, 2-2-3-2 and 2-15-3-5)** — two-step verification with an authenticator-app code: optional per employee from the account menu, and enforced for every account by the deployment setting `MFA_REQUIRED`, in which case it is set up at the first sign-in before any session exists. An account locks for fifteen minutes after five failed attempts; a user admin can reset the sign-in of someone who lost their phone.
   NCA/CST compliance.
 - **Data residency** — hosted **inside Saudi Arabia**, government‑compliant data
   residency.
