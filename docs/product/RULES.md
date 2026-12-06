@@ -183,26 +183,32 @@ inherited by the contract. It is **never derived from a record's creation date**
 The 1448 law is active only from a **recorded and second-person-verified
 effective date** (gazette publication + 120 days, not the decree date). After the
 earliest possible date (2026-12-08), an unclassified record is "undetermined" and
-its version-dependent actions are blocked. A rule the 1448 law leaves to its
-regulation is `pending_regulation`: it blocks the action that needs it, and **the
-1440 value is never reused in its place**. A regulation value is entered with its
-article and verified by another user, and a value fixed by the law itself cannot
-be entered. Legacy records are fixed only by a reviewable backfill (preview →
+its version-dependent actions are blocked. The 1448 implementing regulation
+(MoF decision 443, 1448/06/12H; Umm Al-Qura 1448/06/23H = 2026-12-03; in force
+from the law's effective date, reg Art. 180) is part of the rule book: every
+rule the law left to it carries the regulation's own value and article
+(`reg1448-N`, source `regulation_1448`), and **the 1440 value is never reused in
+its place**. A rule still without a regulation text would be
+`pending_regulation` and block the action that needs it; none is left today. A
+value fixed by the law or its regulation cannot be overridden by an entered one. Legacy records are fixed only by a reviewable backfill (preview →
 commit of what the transition rules decide) or by a documented classification
 decided by another user. Every rule shown carries its version and article
-(`law1448-N`, `law-N`, `reg-N`). See `FR‑LAW‑001…065` and
+(`law1448-N`, `reg1448-N`, `law-N`, `reg-N`). See `FR‑LAW‑001…068` and
 `docs/product/LAW-1448-IMPLEMENTATION.md`.
 **AR:** لكل منافسة وعقد واتفاقية إطارية وأمر شراء **سند نظامي** نافذ واحد
 (`legal_bases`): النسخة، وتاريخ الطرح ومصدره، وأساس التطبيق. يُثبَّت السند عند
 الطرح ويرثه العقد، **ولا يُشتق من تاريخ إنشاء السجل**. لا يُفعَّل نظام 1448 إلا
 بتاريخ نفاذ **مسجّل ومعتمد من مستخدم آخر** (النشر في الجريدة الرسمية + 120 يومًا،
 لا تاريخ المرسوم). وبعد أقرب تاريخ ممكن (2026-12-08) يبقى السجل غير المصنَّف «غير
-محدد»، وتتوقف إجراءاته المتوقفة على النسخة. والقاعدة التي أحالها نظام 1448 إلى
-لائحته معلّقة: تمنع الإجراء الذي يحتاجها، **ولا تُستعمل فيها قيمة 1440**. تُدخل
-قيمة اللائحة بمادتها ويعتمدها مستخدم آخر، ولا يُدخل ما ثبّته نص النظام. ولا
+محدد»، وتتوقف إجراءاته المتوقفة على النسخة. واللائحة التنفيذية لنظام 1448 (قرار
+وزير المالية 443 وتاريخ 1448/06/12هـ، أم القرى 1448/06/23هـ، ويُعمل بها من نفاذ
+النظام — ل180) جزء من سجل القواعد: كل ما أحاله النظام إليها يحمل قيمتها ومادتها
+(`reg1448-N`)، **ولا تُستعمل فيه قيمة 1440**. وما بقي بلا نص من اللائحة يكون
+معلّقًا يمنع الإجراء الذي يحتاجه، ولا شيء منه اليوم. ولا تغلب قيمةٌ مُدخلة ما
+ثبّته النظام أو لائحته. ولا
 يُثبَّت سند سجل قديم إلا بإسناد قابل للمراجعة (معاينة ثم تثبيت ما تحدده أحكام
 الانتقال)، أو بتصنيف موثق يقرره مستخدم آخر. وكل قاعدة تُعرض بنسختها ومادتها.
-انظر `FR‑LAW‑001…065`.
+انظر `FR‑LAW‑001…068`.
 
 ### R‑21 — The department is where a project starts / الإدارة هي منشأ المشروع
 
