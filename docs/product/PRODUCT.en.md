@@ -562,6 +562,33 @@ and the system must provide **explainability** for every automated recommendatio
   instructions word for word (single source `booklet-experts.ts`). Instructions are
   added and removed there (`smartfill.manage`); controls and the clause library
   keep their own pages. Nothing is saved without the owner (R‑03).
+- **Booklet quality reviewer (`FR-AI-019`):** a third reviewer reads the draft
+  against **built‑in quality rules** taken from the Implementing Regulation and
+  the EXPRO booklet guides, whatever the files and the entity's decisions say.
+  There are 16 rules (Q1–Q16), each with its source (article or guide page) and a
+  must/should level. **The server computes the numeric rules** with no AI and in
+  every round: the main evaluation weights add up to 100; each criterion's
+  sub‑weights add up to its weight; sub‑weights fall within 5–25% (should);
+  technical and financial add up to 100; every deliverable has a name and a
+  description; every team role has a qualification and years of experience; every
+  BoQ item has a unit and a numeric quantity (Art. 28/5); and training is written
+  into the scope when the contract includes it. **The AI reads the wording rules**:
+  - no brand, trade name or origin without «أو ما يعادلها» (Art. 28/1‑2‑4);
+  - no condition that excludes the national product (Art. 28/3);
+  - no open‑ended work («حسب الحاجة»، «حسبما تطلبه الجهة»، «العدد الكافي»);
+  - acceptance of deliverables;
+  - scope with context and phases;
+  - durations for phased programmes;
+  - objective evaluation criteria;
+  - no restriction to bidders based in one city.
+
+  The server proves each note: the rule must cover that field, the quote must be
+  in that field's text, and the quote must contain what the rule is about (a brand
+  token that is not a standard, a vague phrase, a location or origin condition,
+  the word "phase"). Notes on text copied from the project's files, on the BoQ,
+  and on phase durations go to the owner, not the writer. Statutory texts
+  (penalties, guarantees) are outside every rule. The rules are listed on
+  «قرارات الكراسة ومراجعوها»; the writer also reads them when it writes and fixes.
 
 ---
 
@@ -706,6 +733,7 @@ draft ──announce──▶ announced ──(window: scheduled → open → cl
 | `FR-AI-001…016` | Sheet 4 — AI Upgrade | AI & automation layer. |
 | `FR-AI-017` | Tanfeeth addition (Sept 2026) | Training Center: autopilot lessons + Ask‑the‑trainer + trainer voice. |
 | `FR-AI-018` | Tanfeeth addition (Dec 2026) | Booklet decisions and reviewers: files reviewer + entity‑decisions reviewer, each note tied to its reviewer and decision; one page listing every expert's charter and the decisions it reads. |
+| `FR-AI-019` | Tanfeeth addition (Dec 2026) | Booklet quality reviewer: 16 built‑in rules from Art. 28 and the EXPRO guides, numeric ones computed by the server, wording ones read by the AI and proved by the server; each note cites its rule and source. |
 | `FR-V30-001…010` | Vision 2030 | Localization & Vision 2030. |
 | `FR-PL-001…014` | v2.0 — product decisions (August 2026) | Annual plan: announcement, window, department submissions, review, approval + notifications. |
 | `FR-SP-001…013` | GTPL & Implementing Regulation (October 2026) | Statutory procedures: inquiries & addenda, bid validity, withdrawal, negotiation, award notices, standstill & grievances, final guarantee, contract reviews, Etimad registration, failure to sign, cancellation grounds, glossary. |
