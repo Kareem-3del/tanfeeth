@@ -509,7 +509,7 @@ Delivers the "customizable KPIs" and "department scorecards" above, on three lev
 
 ---
 
-## 7. AI layer (`FR-AI-001…017`) — under mandatory HITL
+## 7. AI layer (`FR-AI-001…018`) — under mandatory HITL
 
 A cross‑cutting layer (in collaboration with **Monafasat AI**). **Binding control —
 HITL:** no AI recommendation or decision with **financial, contractual, or
@@ -546,6 +546,22 @@ and the system must provide **explainability** for every automated recommendatio
   autopilot dock and cited under Ask‑the‑trainer answers (the AI may cite only
   articles from the curated catalog). Training records are deletable per type;
   lessons never press an approval action (HITL preserved).
+
+- **Booklet decisions and reviewers (`FR-AI-018`):** smart fill writes the booklet,
+  then **two reviewers read it in parallel**. The **files reviewer** checks the
+  draft against the project's files (wrong, missing, contradictory, unprintable).
+  The **entity‑decisions reviewer** checks it against the entity's own decisions:
+  the active *booklet controls* for its type and the *smart‑fill instructions*.
+  Every note names its reviewer, and a decision note names the decision it cites
+  (number, title, must/should). The server proves each note before it is shown: a
+  decision note must cite a decision that was sent and quote the draft or the
+  decision. The writer reads the same controls and instructions when it writes and
+  when it fixes. One page, **«قرارات الكراسة ومراجعوها»** (entity settings → work
+  rules), shows each expert's job, what it checks, what it never does, what counts
+  as proof, and the decisions it reads now. These lines are the model's
+  instructions word for word (single source `booklet-experts.ts`). Instructions are
+  added and removed there (`smartfill.manage`); controls and the clause library
+  keep their own pages. Nothing is saved without the owner (R‑03).
 
 ---
 
@@ -689,6 +705,7 @@ draft ──announce──▶ announced ──(window: scheduled → open → cl
 | `FR-HM-001…010` | Sheet 3 — Higher Management | Strategic/executive module. |
 | `FR-AI-001…016` | Sheet 4 — AI Upgrade | AI & automation layer. |
 | `FR-AI-017` | Tanfeeth addition (Sept 2026) | Training Center: autopilot lessons + Ask‑the‑trainer + trainer voice. |
+| `FR-AI-018` | Tanfeeth addition (Dec 2026) | Booklet decisions and reviewers: files reviewer + entity‑decisions reviewer, each note tied to its reviewer and decision; one page listing every expert's charter and the decisions it reads. |
 | `FR-V30-001…010` | Vision 2030 | Localization & Vision 2030. |
 | `FR-PL-001…014` | v2.0 — product decisions (August 2026) | Annual plan: announcement, window, department submissions, review, approval + notifications. |
 | `FR-SP-001…013` | GTPL & Implementing Regulation (October 2026) | Statutory procedures: inquiries & addenda, bid validity, withdrawal, negotiation, award notices, standstill & grievances, final guarantee, contract reviews, Etimad registration, failure to sign, cancellation grounds, glossary. |
