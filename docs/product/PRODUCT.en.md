@@ -589,6 +589,17 @@ and the system must provide **explainability** for every automated recommendatio
   and on phase durations go to the owner, not the writer. Statutory texts
   (penalties, guarantees) are outside every rule. The rules are listed on
   «قرارات الكراسة ومراجعوها»; the writer also reads them when it writes and fixes.
+  **Quality score:** every check gives a percent on the rules that concern the
+  booklet. Must rules weigh 2 and should rules 1. A rule passes if no proven note
+  is on it, fails if one is or if its essential field is empty (the scope), and
+  is left out if it does not concern this booklet (no BoQ, no training). An AI
+  rule that was not read is left out too, and the score says it covers the
+  computed rules alone. Grades: ≥90 excellent, ≥75 good, ≥50 needs work,
+  otherwise weak. The smart‑fill dialogue shows the score from the first reading
+  to the last. The wizard's **«جودة الكراسة»** button checks any booklet as it is
+  in the form, written by smart fill or by hand (`POST
+  /competitions/:id/booklet-quality`, `competitions.read`). It lists what fails
+  with its rule, source and quote, and links to the field. Nothing is changed.
 
 ---
 
