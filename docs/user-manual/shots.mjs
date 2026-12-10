@@ -30,7 +30,7 @@ const overrides = read("overrides.json", {});
 const manifest = {};
 for (const f of readdirSync(SHOTS).filter((x) => /^manifest.*\.json$/.test(x))) Object.assign(manifest, read(f, {}));
 const mine = {};
-const MF = `manifest-${only || "all"}.json`;
+const MF = "manifest.json";
 const titles = read("titles.json", {});
 
 /* ---------- أماكن الصور ---------- */
@@ -54,7 +54,7 @@ if (process.argv.includes("--list")) {
 const JUNK = /(تست|للحذف|QA-TEST|\(مؤقت\)|invalid|^test|^\d{6,}$|ناقد الشكل|technical_evaluat|xxxx|اختبار|تجربة|«أكمِل|للتجربة|^[شسيظبلاتنمك]+$)/i;
 const PREFIX = /^(?:[٠-٩0-9]+\s*·\s*[^·]+·\s*|(?:اختبار|تجربة|تجريبي)[^—–]*[—–]\s*)+/;
 const SUFFIX = /\s*[—–-]\s*تجريبي\s*[0-9٠-٩]+\s*$/;
-const scrub = (x) => x.replace(/\s*[(（](?:متنافس )?تجريبي(?:ة)?[)）]/g, "").replace(/\s*[—–]\s*تجريبي(?:ة)?\s*$/g, "").replace(/\s*\((?:services|supplies|works)\)/g, "");
+const scrub = (x) => x.replace(/وزارة الثقافة/g, "الجهة الحكومية").replace(/\s*[(（](?:متنافس )?تجريبي(?:ة)?[)）]/g, "").replace(/\s*[—–]\s*تجريبي(?:ة)?\s*$/g, "").replace(/\s*\((?:services|supplies|works)\)/g, "");
 const NAMEKEY = /^(title|name|projectTitle|competitionTitle|contractName|competitionName|subject)$/;
 const label = (x) => (x && typeof x === "object" ? String(x.title ?? x.name ?? x.fullName ?? "") : "");
 function clean(v) {
@@ -89,7 +89,9 @@ await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1.5 });
 await page.setRequestInterception(true);
 let mocks = {};
 page.on("request", async (req) => {
-  if (!req.url().startsWith(`${BASE}/api/`) || req.method() !== "GET") return req.continue();
+  if (!req.url().startsWith(`${BASE}/api/`)) return req.continue();
+  // التصوير قراءة فقط: لا يمر أي طلب كتابة إلا تجديد الجلسة.
+  if (req.method() !== "GET") return req.url().includes("/api/auth/") ? req.continue() : req.abort();
   const mocked = Object.keys(mocks).find((part) => req.url().includes(part));
   if (mocked) return req.respond({ status: 200, contentType: "application/json", body: readFileSync(join(SHOTS, mocks[mocked]), "utf8") });
   try {
@@ -129,12 +131,15 @@ const tidy = () => page.evaluate(() => {
 });
 
 async function clickText(text) {
-  const handle = await page.evaluateHandle((text) => {
+  // «nav:نص» يضغط عنصرًا في القائمة الجانبية نفسها، وما سواه يتجنبها.
+  const inNav = text.startsWith("nav:");
+  if (inNav) text = text.slice(4);
+  const handle = await page.evaluateHandle((text, inNav) => {
     const norm = (s) => s.replace(/\s+/g, " ").trim();
-    const els = [...document.querySelectorAll('button, [role="tab"], [role="button"], a, [role="menuitem"], li')].filter((e) => e.offsetParent !== null && !e.closest("nav[aria-label=\"التنقل الرئيسي\"]"));
+    const els = [...document.querySelectorAll('button, [role="tab"], [role="button"], a, [role="menuitem"], li')].filter((e) => e.offsetParent !== null && Boolean(e.closest("nav[aria-label=\"التنقل الرئيسي\"]")) === inNav);
     const lab = (e) => norm(e.innerText || "") || norm(e.getAttribute("aria-label") || "");
     return els.find((e) => lab(e) === text) || els.find((e) => norm(e.getAttribute("aria-label") || "") === text) || els.find((e) => lab(e).includes(text)) || null;
-  }, text);
+  }, text, inNav);
   const el = handle.asElement();
   if (!el) return false;
   await el.evaluate((e) => e.scrollIntoView({ block: "center" }));
@@ -142,27 +147,56 @@ async function clickText(text) {
   return true;
 }
 
-const todo = figures.filter((f) => (only ? f.ch === only || f.key === only : !manifest[f.key]));
+/** يبدّل الجلسة إلى حساب تجريبي آخر (مقعد مدير إدارة، الإدارة العليا، المراقب المالي…) لصورة تحتاج مقعده. */
+let current = email;
+async function useAccount(target) {
+  if (target === current) return;
+  const post = async (path, body, headers = {}) => {
+    for (let i = 0; i < 5; i++) {
+      const res = await fetch(`${BASE}/api${path}`, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+      if (res.ok) return res.json();
+      await new Promise((r) => setTimeout(r, 4000 * (i + 1)));
+    }
+    throw new Error(`تعذر ${path}`);
+  };
+  const fresh = await post("/auth/login", { email, password });
+  const auth = target === email ? fresh : await post("/auth/demo-switch", { email: target }, { authorization: `Bearer ${fresh.tokens.accessToken}` });
+  if (!auth.tokens) throw new Error(`تعذر التبديل إلى ${target}`);
+  const s = JSON.stringify({ state: { accessToken: auth.tokens.accessToken, refreshToken: auth.tokens.refreshToken, user: auth.user }, version: 0 });
+  await page.goto(`${BASE}/auth/login`, { waitUntil: "domcontentloaded" });
+  await page.evaluate((v) => localStorage.setItem("tanfeeth-auth", v), s);
+  current = target;
+}
+
+const wanted = process.argv.slice(2).filter((x) => !x.startsWith("--"));
+const todo = figures.filter((f) => (wanted.length ? wanted.includes(f.ch) || wanted.includes(f.key) : !manifest[f.key]));
 for (const f of todo) {
-  const o = overrides[f.key] || {};
+  const o = { ...(overrides[`@${f.ch}`] || {}), ...(overrides[f.key] || {}) };
   if (o.skip || (!o.url && (!f.route || f.route.startsWith("extension:")))) { console.log("skip", f.key, f.route); continue; }
   let url = o.url || f.route;
-  const KIND = [["/portal/suppliers/", "supplierId"], ["/portal/contractors/", "contractorId"], ["/portal/catalog/", "itemId"], ["/portal/plan/", "planId"], ["/portal/contracts/", "contractId"], ["/portal/organization/users/", "userId"], ["/portal/organization/departments/", "departmentId"], ["/portal/organization/roles/", "roleId"], ["/portal/guarantees/", "guaranteeContractId"], ["/portal/competitions/", "competitionId"]];
+  const KIND = [["/portal/framework-agreements/requests/", "faRequestId"], ["/portal/framework-agreements/", "faId"], ["/portal/kpis/", "kpiId"], ["/portal/financial-control/reviews/", "fcReviewId"], ["/portal/organization/law-alignment/documents/", "lawDocId"], ["/portal/notices/", "noticeId"], ["/portal/directives/", "directiveId"], ["/portal/suppliers/", "supplierId"], ["/portal/contractors/", "contractorId"], ["/portal/catalog/", "itemId"], ["/portal/plan/", "planId"], ["/portal/contracts/", "contractId"], ["/portal/organization/users/", "userId"], ["/portal/organization/departments/", "departmentId"], ["/portal/organization/roles/", "roleId"], ["/portal/guarantees/", "guaranteeContractId"], ["/portal/competitions/", "competitionId"]];
   const kind = (KIND.find(([pre]) => url.startsWith(pre)) || [])[1];
   url = url.replace(/:([a-zA-Z]+)/g, (_, k) => (k === "id" && kind ? ids[kind] : ids[k]) || `:${k}`);
   if (url.includes(":")) { console.log("no id", f.key, url); continue; }
   mocks = o.mock || {};
   try {
+    await useAccount(o.as || email);
     if (o.viewport) await page.setViewport({ ...o.viewport, deviceScaleFactor: o.viewport.deviceScaleFactor ?? 1.5 });
     await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 });
     await settle(o.wait ?? 1800);
     let missed = false;
     for (const step of o.clicks || [f.tab, f.action].filter(Boolean)) {
       const ok = await clickText(step);
-      if (!ok) { console.log("  missing click", f.key, step); missed = true; break; }
+      if (!ok) {
+        console.log("  missing click", f.key, step);
+        if (process.env.LABELS) console.log("    visible:", (await page.evaluate(() => [...new Set([...document.querySelectorAll('button, [role="tab"], [role="button"], [role="menuitem"]')].filter((e) => e.offsetParent !== null && !e.closest("nav")).map((e) => (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean))].join(" ¦ "))).slice(0, 1500));
+        missed = true; break;
+      }
       await settle(1200);
     }
     if (missed && !o.allowMiss) { console.log("drop", f.key); continue; }
+    // صورة تبويب مرحلة بلا تمرير محدد: تنزل إلى عنوان المرحلة نفسها، فتظهر لوحاتها لا رأس الصفحة.
+    if (f.tab && !f.action && !o.scroll && !o.scrollTo) await page.evaluate((t) => { const h = [...document.querySelectorAll("main h1,main h2,main h3,main h4,main h5,main h6")].find((x) => x.offsetParent !== null && x.textContent.trim() === t); if (h) { h.scrollIntoView({ block: "start", behavior: "instant" }); window.scrollBy({ top: -90, behavior: "instant" }); } }, f.tab);
     if (o.scroll) await page.evaluate((y) => window.scrollTo(0, y), o.scroll);
     if (o.scrollTo) await page.evaluate((t) => { let e = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,div,legend,label")].find((x) => x.offsetParent !== null && x.textContent.trim() === t); while (e && [...e.children].some((c) => c.textContent.trim() === t)) e = [...e.children].find((c) => c.textContent.trim() === t); e?.scrollIntoView({ block: "start", behavior: "instant" }); window.scrollBy({ top: -90, behavior: "instant" }); }, o.scrollTo);
     await tidy();

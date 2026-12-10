@@ -1,0 +1,135 @@
+{
+ "folder": "INBOX",
+ "total": 8,
+ "unseen": 2,
+ "items": [
+  {
+   "uid": 900,
+   "subject": "استفسار عن موعد زيارة الموقع — منافسة صيانة المباني",
+   "fromName": "فهد الدوسري",
+   "fromAddress": "f.aldosari@build-co.example",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-12-09T07:30:00.000Z",
+   "seen": false,
+   "flagged": false,
+   "answered": false,
+   "hasAttachments": false,
+   "preview": "السلام عليكم، نأمل تأكيد موعد زيارة الموقع المذكور في كراسة الشروط، وهل يلزم تسجيل أسماء الحاضرين مسبقًا…",
+   "category": "inquiries"
+  },
+  {
+   "uid": 899,
+   "subject": "إشعار: تم استلام عرض جديد على المنافسة",
+   "fromName": "منصة اعتماد",
+   "fromAddress": "no-reply@etimad.example",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-12-09T07:30:00.000Z",
+   "seen": false,
+   "flagged": false,
+   "answered": false,
+   "hasAttachments": false,
+   "preview": "نفيدكم بأنه تم تقديم عرض جديد على المنافسة رقم 260139004512 وسيتاح الاطلاع عليه بعد موعد فتح العروض…",
+   "category": "etimad"
+  },
+  {
+   "uid": 898,
+   "subject": "محضر اجتماع لجنة فحص العروض — للاطلاع والتوقيع",
+   "fromName": "نورة القحطاني",
+   "fromAddress": "n.alqahtani@entity.gov.sa",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-12-08T07:30:00.000Z",
+   "seen": true,
+   "flagged": true,
+   "answered": false,
+   "hasAttachments": true,
+   "preview": "مرفق محضر اجتماع اللجنة المنعقد يوم الأحد، نأمل الاطلاع وإبداء الملاحظات قبل نهاية دوام الثلاثاء…",
+   "category": "committees"
+  },
+  {
+   "uid": 897,
+   "subject": "المستخلص رقم 4 — عقد تطوير المرافق",
+   "fromName": "شركة الإنشاءات المتحدة",
+   "fromAddress": "contracts@united-con.example",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-12-07T07:30:00.000Z",
+   "seen": false,
+   "flagged": false,
+   "answered": false,
+   "hasAttachments": true,
+   "preview": "نرفق لكم المستخلص الرابع مع جدول الكميات المنفذة وشهادة الاستشاري، ونأمل استكمال إجراءات الصرف…",
+   "category": "finance"
+  },
+  {
+   "uid": 896,
+   "subject": "طلب اعتماد: تمديد مدة عقد خدمات النظافة",
+   "fromName": "هيفاء المطيري",
+   "fromAddress": "h.almutairi@entity.gov.sa",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-12-06T07:30:00.000Z",
+   "seen": true,
+   "flagged": false,
+   "answered": true,
+   "hasAttachments": false,
+   "preview": "نأمل الاطلاع على طلب التمديد المرفوع من الإدارة المشرفة ومبرراته، والبت فيه قبل انتهاء مدة العقد…",
+   "category": "approvals"
+  },
+  {
+   "uid": 895,
+   "subject": "خطاب استيضاح بخصوص العرض الفني",
+   "fromName": "مؤسسة التقنية الحديثة",
+   "fromAddress": "bids@modern-tech.example",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-12-04T07:30:00.000Z",
+   "seen": true,
+   "flagged": false,
+   "answered": false,
+   "hasAttachments": true,
+   "preview": "إشارة إلى خطابكم رقم 1448/215، نرفق لكم الإيضاحات المطلوبة حول منهجية التنفيذ وفريق العمل…",
+   "category": "offers"
+  },
+  {
+   "uid": 894,
+   "subject": "تجديد الضمان النهائي — عقد الصيانة والتشغيل",
+   "fromName": "ماجد السبيعي",
+   "fromAddress": "m.alsubaie@entity.gov.sa",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-12-01T07:30:00.000Z",
+   "seen": true,
+   "flagged": false,
+   "answered": false,
+   "hasAttachments": false,
+   "preview": "للتذكير: ينتهي الضمان النهائي للعقد خلال أربعين يومًا، وقد خاطبنا المتعاقد لتجديده…",
+   "category": "contracts"
+  },
+  {
+   "uid": 893,
+   "subject": "ملاحظات على جدول الكميات قبل الطرح",
+   "fromName": "تركي المطيري",
+   "fromAddress": "t.almutairi@entity.gov.sa",
+   "to": [
+    "a.alqahtani@entity.gov.sa"
+   ],
+   "date": "2026-11-27T07:30:00.000Z",
+   "seen": true,
+   "flagged": false,
+   "answered": false,
+   "hasAttachments": true,
+   "preview": "راجعت جدول الكميات ووجدت بندين يحتاجان توحيد وحدة القياس، التفاصيل في الملف المرفق…",
+   "category": "general"
+  }
+ ]
+}

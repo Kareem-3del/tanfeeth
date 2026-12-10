@@ -4,8 +4,8 @@
   "url": "/portal",
   "narrow": false
  },
- "ch-00#1": {
-  "file": "shots/ch-00-1.jpg",
+ "ch-00#2": {
+  "file": "shots/ch-00-2.jpg",
   "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
   "narrow": false
  },
@@ -14,19 +14,9 @@
   "url": "/auth/login",
   "narrow": false
  },
- "ch-01#1": {
-  "file": "shots/ch-01-1.jpg",
+ "ch-01#2": {
+  "file": "shots/ch-01-2.jpg",
   "url": "/auth/forgot-password",
-  "narrow": false
- },
- "ch-01#3": {
-  "file": "shots/ch-01-3.jpg",
-  "url": "/portal",
-  "narrow": false
- },
- "ch-01#4": {
-  "file": "shots/ch-01-4.jpg",
-  "url": "/portal",
   "narrow": false
  },
  "ch-01#5": {
@@ -42,20 +32,30 @@
  "ch-01#7": {
   "file": "shots/ch-01-7.jpg",
   "url": "/portal",
-  "narrow": true
+  "narrow": false
  },
  "ch-01#8": {
   "file": "shots/ch-01-8.jpg",
+  "url": "/portal",
+  "narrow": false
+ },
+ "ch-01#9": {
+  "file": "shots/ch-01-9.jpg",
   "url": "/portal",
   "narrow": true
  },
  "ch-01#10": {
   "file": "shots/ch-01-10.jpg",
+  "url": "/portal",
+  "narrow": true
+ },
+ "ch-01#13": {
+  "file": "shots/ch-01-13.jpg",
   "url": "/portal/appearance",
   "narrow": false
  },
- "ch-01#11": {
-  "file": "shots/ch-01-11.jpg",
+ "ch-01#14": {
+  "file": "shots/ch-01-14.jpg",
   "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
   "narrow": false
  },
@@ -119,21 +119,6 @@
   "url": "/portal/competitions/new",
   "narrow": false
  },
- "ch-03#1": {
-  "file": "shots/ch-03-1.jpg",
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
-  "narrow": false
- },
- "ch-03#2": {
-  "file": "shots/ch-03-2.jpg",
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
-  "narrow": false
- },
- "ch-03#3": {
-  "file": "shots/ch-03-3.jpg",
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
-  "narrow": false
- },
  "ch-03#4": {
   "file": "shots/ch-03-4.jpg",
   "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
@@ -141,6 +126,11 @@
  },
  "ch-03#5": {
   "file": "shots/ch-03-5.jpg",
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+  "narrow": false
+ },
+ "ch-03#6": {
+  "file": "shots/ch-03-6.jpg",
   "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
   "narrow": false
  },
@@ -154,18 +144,23 @@
   "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
   "narrow": false
  },
- "ch-03#9": {
-  "file": "shots/ch-03-9.jpg",
+ "ch-03#11": {
+  "file": "shots/ch-03-11.jpg",
   "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
   "narrow": false
  },
- "ch-03#10": {
-  "file": "shots/ch-03-10.jpg",
+ "ch-03#15": {
+  "file": "shots/ch-03-15.jpg",
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+  "narrow": false
+ },
+ "ch-03#16": {
+  "file": "shots/ch-03-16.jpg",
   "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/booklet",
   "narrow": false
  },
- "ch-03#11": {
-  "file": "shots/ch-03-11.jpg",
+ "ch-03#18": {
+  "file": "shots/ch-03-18.jpg",
   "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337",
   "narrow": false
  },
@@ -179,28 +174,28 @@
   "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf",
   "narrow": false
  },
- "ch-04#2": {
-  "file": "shots/ch-04-2.jpg",
+ "ch-04#5": {
+  "file": "shots/ch-04-5.jpg",
   "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf",
-  "narrow": false
- },
- "ch-04#4": {
-  "file": "shots/ch-04-4.jpg",
-  "url": "/portal/competitions/f47d7dc7-e383-43f2-9dd4-26fb0b8edba7",
-  "narrow": false
- },
- "ch-04#6": {
-  "file": "shots/ch-04-6.jpg",
-  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
   "narrow": false
  },
  "ch-04#10": {
   "file": "shots/ch-04-10.jpg",
+  "url": "/portal/competitions/f47d7dc7-e383-43f2-9dd4-26fb0b8edba7",
+  "narrow": false
+ },
+ "ch-04#13": {
+  "file": "shots/ch-04-13.jpg",
+  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
+  "narrow": false
+ },
+ "ch-04#17": {
+  "file": "shots/ch-04-17.jpg",
   "url": "/portal/communications",
   "narrow": false
  },
- "ch-04#11": {
-  "file": "shots/ch-04-11.jpg",
+ "ch-04#18": {
+  "file": "shots/ch-04-18.jpg",
   "url": "/portal/communications",
   "narrow": false
  },
@@ -212,11 +207,6 @@
  "ch-05#1": {
   "file": "shots/ch-05-1.jpg",
   "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
-  "narrow": false
- },
- "ch-05#3": {
-  "file": "shots/ch-05-3.jpg",
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
   "narrow": false
  },
  "ch-05#4": {
@@ -231,26 +221,31 @@
  },
  "ch-05#6": {
   "file": "shots/ch-05-6.jpg",
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
   "narrow": false
  },
- "ch-05#8": {
-  "file": "shots/ch-05-8.jpg",
+ "ch-05#7": {
+  "file": "shots/ch-05-7.jpg",
   "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
   "narrow": false
  },
  "ch-05#9": {
   "file": "shots/ch-05-9.jpg",
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
   "narrow": false
  },
  "ch-05#10": {
   "file": "shots/ch-05-10.jpg",
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
+  "narrow": false
+ },
+ "ch-05#13": {
+  "file": "shots/ch-05-13.jpg",
   "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
   "narrow": false
  },
- "ch-05#11": {
-  "file": "shots/ch-05-11.jpg",
+ "ch-05#14": {
+  "file": "shots/ch-05-14.jpg",
   "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
   "narrow": false
  },
@@ -261,31 +256,31 @@
  },
  "ch-06#1": {
   "file": "shots/ch-06-1.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-06#9": {
+  "file": "shots/ch-06-9.jpg",
   "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
   "narrow": false
  },
- "ch-06#4": {
-  "file": "shots/ch-06-4.jpg",
+ "ch-06#10": {
+  "file": "shots/ch-06-10.jpg",
   "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
   "narrow": false
  },
- "ch-06#5": {
-  "file": "shots/ch-06-5.jpg",
+ "ch-06#12": {
+  "file": "shots/ch-06-12.jpg",
   "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
   "narrow": false
  },
- "ch-06#7": {
-  "file": "shots/ch-06-7.jpg",
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
-  "narrow": false
- },
- "ch-06#8": {
-  "file": "shots/ch-06-8.jpg",
+ "ch-06#13": {
+  "file": "shots/ch-06-13.jpg",
   "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754",
   "narrow": false
  },
- "ch-06#11": {
-  "file": "shots/ch-06-11.jpg",
+ "ch-06#17": {
+  "file": "shots/ch-06-17.jpg",
   "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754",
   "narrow": false
  },
@@ -294,24 +289,9 @@
   "url": "/portal/contracts",
   "narrow": false
  },
- "ch-07#1": {
-  "file": "shots/ch-07-1.jpg",
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
-  "narrow": false
- },
- "ch-07#2": {
-  "file": "shots/ch-07-2.jpg",
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
-  "narrow": false
- },
  "ch-07#3": {
   "file": "shots/ch-07-3.jpg",
   "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
-  "narrow": false
- },
- "ch-07#5": {
-  "file": "shots/ch-07-5.jpg",
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464/evaluations/new",
   "narrow": false
  },
  "ch-07#6": {
@@ -319,23 +299,33 @@
   "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
   "narrow": false
  },
- "ch-07#7": {
-  "file": "shots/ch-07-7.jpg",
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
-  "narrow": false
- },
  "ch-07#9": {
   "file": "shots/ch-07-9.jpg",
-  "url": "/portal/guarantees/bda1ad9a-ec7a-48c7-b53c-75c3670b7948",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464/evaluations/new",
   "narrow": false
  },
  "ch-07#10": {
   "file": "shots/ch-07-10.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#12": {
+  "file": "shots/ch-07-12.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#15": {
+  "file": "shots/ch-07-15.jpg",
+  "url": "/portal/guarantees/bda1ad9a-ec7a-48c7-b53c-75c3670b7948",
+  "narrow": false
+ },
+ "ch-07#16": {
+  "file": "shots/ch-07-16.jpg",
   "url": "/portal/guarantees",
   "narrow": false
  },
- "ch-07#11": {
-  "file": "shots/ch-07-11.jpg",
+ "ch-07#18": {
+  "file": "shots/ch-07-18.jpg",
   "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
   "narrow": false
  },
@@ -399,38 +389,38 @@
   "url": "/portal/tasks",
   "narrow": false
  },
- "ch-09#2": {
-  "file": "shots/ch-09-2.jpg",
+ "ch-09#6": {
+  "file": "shots/ch-09-6.jpg",
   "url": "/portal/tasks",
   "narrow": false
  },
- "ch-09#3": {
-  "file": "shots/ch-09-3.jpg",
+ "ch-09#7": {
+  "file": "shots/ch-09-7.jpg",
   "url": "/portal/committees",
   "narrow": false
  },
- "ch-09#4": {
-  "file": "shots/ch-09-4.jpg",
+ "ch-09#8": {
+  "file": "shots/ch-09-8.jpg",
   "url": "/portal/committees",
   "narrow": false
  },
- "ch-09#5": {
-  "file": "shots/ch-09-5.jpg",
-  "url": "/portal/reports",
-  "narrow": false
- },
- "ch-09#6": {
-  "file": "shots/ch-09-6.jpg",
+ "ch-09#9": {
+  "file": "shots/ch-09-9.jpg",
   "url": "/portal/reports",
   "narrow": false
  },
  "ch-09#10": {
   "file": "shots/ch-09-10.jpg",
+  "url": "/portal/reports",
+  "narrow": false
+ },
+ "ch-09#14": {
+  "file": "shots/ch-09-14.jpg",
   "url": "/portal/guide/regulation-map",
   "narrow": false
  },
- "ch-09#11": {
-  "file": "shots/ch-09-11.jpg",
+ "ch-09#15": {
+  "file": "shots/ch-09-15.jpg",
   "url": "/portal/guide/glossary",
   "narrow": false
  },
@@ -464,33 +454,33 @@
   "url": "/portal/organization/departments/f1230aa3-fce0-4e18-9f75-eb8a52e4d03f",
   "narrow": false
  },
- "ch-10#6": {
-  "file": "shots/ch-10-6.jpg",
-  "url": "/portal/organization/roles",
-  "narrow": false
- },
  "ch-10#7": {
   "file": "shots/ch-10-7.jpg",
-  "url": "/portal/organization/roles/f35f49d5-53e9-4bad-8462-7ddb5d1460a4",
+  "url": "/portal/organization/roles",
   "narrow": false
  },
  "ch-10#8": {
   "file": "shots/ch-10-8.jpg",
-  "url": "/portal/organization/approval-chain",
+  "url": "/portal/organization/roles/f35f49d5-53e9-4bad-8462-7ddb5d1460a4",
   "narrow": false
  },
  "ch-10#9": {
   "file": "shots/ch-10-9.jpg",
-  "url": "/portal/organization/contract-templates",
-  "narrow": false
- },
- "ch-10#10": {
-  "file": "shots/ch-10-10.jpg",
-  "url": "/portal/organization/work-calendar",
+  "url": "/portal/organization/approval-chain",
   "narrow": false
  },
  "ch-10#11": {
   "file": "shots/ch-10-11.jpg",
+  "url": "/portal/organization/contract-templates",
+  "narrow": false
+ },
+ "ch-10#14": {
+  "file": "shots/ch-10-14.jpg",
+  "url": "/portal/organization/work-calendar",
+  "narrow": false
+ },
+ "ch-10#20": {
+  "file": "shots/ch-10-20.jpg",
   "url": "/portal/organization/logs",
   "narrow": false
  },
@@ -503,5 +493,545 @@
   "file": "shots/ch-11-5.jpg",
   "url": "/portal",
   "narrow": true
+ },
+ "ch-12#0": {
+  "file": "shots/ch-12-0.jpg",
+  "url": "/portal/leaves",
+  "narrow": false
+ },
+ "ch-12#1": {
+  "file": "shots/ch-12-1.jpg",
+  "url": "/portal/leaves",
+  "narrow": false
+ },
+ "ch-12#4": {
+  "file": "shots/ch-12-4.jpg",
+  "url": "/portal/delegations",
+  "narrow": false
+ },
+ "ch-12#5": {
+  "file": "shots/ch-12-5.jpg",
+  "url": "/portal/delegations",
+  "narrow": false
+ },
+ "ch-12#7": {
+  "file": "shots/ch-12-7.jpg",
+  "url": "/portal/mailbox",
+  "narrow": false
+ },
+ "ch-12#8": {
+  "file": "shots/ch-12-8.jpg",
+  "url": "/portal/mailbox",
+  "narrow": false
+ },
+ "ch-12#9": {
+  "file": "shots/ch-12-9.jpg",
+  "url": "/portal/support",
+  "narrow": false
+ },
+ "ch-12#10": {
+  "file": "shots/ch-12-10.jpg",
+  "url": "/portal/support",
+  "narrow": false
+ },
+ "ch-13#0": {
+  "file": "shots/ch-13-0.jpg",
+  "url": "/portal/kpis",
+  "narrow": false
+ },
+ "ch-13#1": {
+  "file": "shots/ch-13-1.jpg",
+  "url": "/portal/kpis",
+  "narrow": false
+ },
+ "ch-13#2": {
+  "file": "shots/ch-13-2.jpg",
+  "url": "/portal/kpis",
+  "narrow": false
+ },
+ "ch-13#3": {
+  "file": "shots/ch-13-3.jpg",
+  "url": "/portal/kpis/new",
+  "narrow": false
+ },
+ "ch-13#4": {
+  "file": "shots/ch-13-4.jpg",
+  "url": "/portal/kpis/new",
+  "narrow": false
+ },
+ "ch-13#5": {
+  "file": "shots/ch-13-5.jpg",
+  "url": "/portal/kpis/new",
+  "narrow": false
+ },
+ "ch-13#6": {
+  "file": "shots/ch-13-6.jpg",
+  "url": "/portal/kpis/1bf4f1f0-3057-4497-91a9-2a22146d26c9",
+  "narrow": false
+ },
+ "ch-13#7": {
+  "file": "shots/ch-13-7.jpg",
+  "url": "/portal/kpis/1bf4f1f0-3057-4497-91a9-2a22146d26c9",
+  "narrow": false
+ },
+ "ch-13#8": {
+  "file": "shots/ch-13-8.jpg",
+  "url": "/portal/kpis/reports",
+  "narrow": false
+ },
+ "ch-14#0": {
+  "file": "shots/ch-14-0.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#1": {
+  "file": "shots/ch-14-1.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#2": {
+  "file": "shots/ch-14-2.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#3": {
+  "file": "shots/ch-14-3.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#4": {
+  "file": "shots/ch-14-4.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#5": {
+  "file": "shots/ch-14-5.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#6": {
+  "file": "shots/ch-14-6.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#7": {
+  "file": "shots/ch-14-7.jpg",
+  "url": "/portal/notices/5c7d9957-3a25-4b06-adae-2bb752bfd93f",
+  "narrow": false
+ },
+ "ch-14#8": {
+  "file": "shots/ch-14-8.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#9": {
+  "file": "shots/ch-14-9.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#10": {
+  "file": "shots/ch-14-10.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-14#11": {
+  "file": "shots/ch-14-11.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-15#0": {
+  "file": "shots/ch-15-0.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-15#1": {
+  "file": "shots/ch-15-1.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-15#5": {
+  "file": "shots/ch-15-5.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-15#6": {
+  "file": "shots/ch-15-6.jpg",
+  "url": "/portal/lessons",
+  "narrow": false
+ },
+ "ch-15#8": {
+  "file": "shots/ch-15-8.jpg",
+  "url": "/portal/lessons/actions",
+  "narrow": false
+ },
+ "ch-15#9": {
+  "file": "shots/ch-15-9.jpg",
+  "url": "/portal/lessons/recurring",
+  "narrow": false
+ },
+ "ch-15#10": {
+  "file": "shots/ch-15-10.jpg",
+  "url": "/portal/organization/lessons",
+  "narrow": false
+ },
+ "ch-16#0": {
+  "file": "shots/ch-16-0.jpg",
+  "url": "/portal/financial-control",
+  "narrow": false
+ },
+ "ch-16#1": {
+  "file": "shots/ch-16-1.jpg",
+  "url": "/portal/financial-control",
+  "narrow": false
+ },
+ "ch-16#3": {
+  "file": "shots/ch-16-3.jpg",
+  "url": "/portal/financial-control/reviews/42b602a0-e5d0-4a34-8502-a9be82722a5d",
+  "narrow": false
+ },
+ "ch-16#4": {
+  "file": "shots/ch-16-4.jpg",
+  "url": "/portal/financial-control/reviews/f1cd35e7-4d40-4533-bdaa-991b1e91cdb5",
+  "narrow": false
+ },
+ "ch-16#5": {
+  "file": "shots/ch-16-5.jpg",
+  "url": "/portal/financial-control/reviews/f1cd35e7-4d40-4533-bdaa-991b1e91cdb5",
+  "narrow": false
+ },
+ "ch-16#6": {
+  "file": "shots/ch-16-6.jpg",
+  "url": "/portal/financial-control/reviews/f1cd35e7-4d40-4533-bdaa-991b1e91cdb5",
+  "narrow": false
+ },
+ "ch-16#8": {
+  "file": "shots/ch-16-8.jpg",
+  "url": "/portal/financial-control/inbox",
+  "narrow": false
+ },
+ "ch-16#9": {
+  "file": "shots/ch-16-9.jpg",
+  "url": "/portal/financial-control/inbox",
+  "narrow": false
+ },
+ "ch-16#10": {
+  "file": "shots/ch-16-10.jpg",
+  "url": "/portal/organization/financial-control",
+  "narrow": false
+ },
+ "ch-16#11": {
+  "file": "shots/ch-16-11.jpg",
+  "url": "/portal/organization/financial-control",
+  "narrow": false
+ },
+ "ch-17#0": {
+  "file": "shots/ch-17-0.jpg",
+  "url": "/portal/framework-agreements",
+  "narrow": false
+ },
+ "ch-17#1": {
+  "file": "shots/ch-17-1.jpg",
+  "url": "/portal/framework-agreements",
+  "narrow": false
+ },
+ "ch-17#2": {
+  "file": "shots/ch-17-2.jpg",
+  "url": "/portal/framework-agreements/77cacb74-2772-4d3f-a502-a16cd084a4f2",
+  "narrow": false
+ },
+ "ch-17#3": {
+  "file": "shots/ch-17-3.jpg",
+  "url": "/portal/framework-agreements/77cacb74-2772-4d3f-a502-a16cd084a4f2",
+  "narrow": false
+ },
+ "ch-17#4": {
+  "file": "shots/ch-17-4.jpg",
+  "url": "/portal/framework-agreements/77cacb74-2772-4d3f-a502-a16cd084a4f2",
+  "narrow": false
+ },
+ "ch-17#5": {
+  "file": "shots/ch-17-5.jpg",
+  "url": "/portal/framework-agreements/requests",
+  "narrow": false
+ },
+ "ch-17#6": {
+  "file": "shots/ch-17-6.jpg",
+  "url": "/portal/framework-agreements/requests/6bd1b1d7-c693-4ce5-9b8e-4119c865e037",
+  "narrow": false
+ },
+ "ch-17#7": {
+  "file": "shots/ch-17-7.jpg",
+  "url": "/portal/framework-agreements/requests/a9bb0bdc-bfa3-41db-bdce-7a5424a06cd6",
+  "narrow": false
+ },
+ "ch-17#9": {
+  "file": "shots/ch-17-9.jpg",
+  "url": "/portal/framework-agreements/requests/3d3d2e42-05c7-439e-9bf6-f3118b2f4c99",
+  "narrow": false
+ },
+ "ch-17#10": {
+  "file": "shots/ch-17-10.jpg",
+  "url": "/portal/framework-agreements/reports",
+  "narrow": false
+ },
+ "ch-00#1": {
+  "file": "shots/ch-00-1.jpg",
+  "url": "/portal/organization/departments/structure",
+  "narrow": false
+ },
+ "ch-00#3": {
+  "file": "shots/ch-00-3.jpg",
+  "url": "/portal/my-department",
+  "narrow": false
+ },
+ "ch-01#1": {
+  "file": "shots/ch-01-1.jpg",
+  "url": "/portal",
+  "narrow": false
+ },
+ "ch-01#11": {
+  "file": "shots/ch-01-11.jpg",
+  "url": "/portal",
+  "narrow": false
+ },
+ "ch-01#15": {
+  "file": "shots/ch-01-15.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-03#2": {
+  "file": "shots/ch-03-2.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e/request",
+  "narrow": false
+ },
+ "ch-03#3": {
+  "file": "shots/ch-03-3.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-03#9": {
+  "file": "shots/ch-03-9.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e/tender",
+  "narrow": false
+ },
+ "ch-03#14": {
+  "file": "shots/ch-03-14.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e/tender",
+  "narrow": false
+ },
+ "ch-03#17": {
+  "file": "shots/ch-03-17.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e/booklet",
+  "narrow": false
+ },
+ "ch-04#2": {
+  "file": "shots/ch-04-2.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-04#3": {
+  "file": "shots/ch-04-3.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-04#4": {
+  "file": "shots/ch-04-4.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-04#6": {
+  "file": "shots/ch-04-6.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-04#11": {
+  "file": "shots/ch-04-11.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-05#2": {
+  "file": "shots/ch-05-2.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-05#12": {
+  "file": "shots/ch-05-12.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-06#2": {
+  "file": "shots/ch-06-2.jpg",
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
+  "narrow": false
+ },
+ "ch-06#3": {
+  "file": "shots/ch-06-3.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-06#4": {
+  "file": "shots/ch-06-4.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-06#7": {
+  "file": "shots/ch-06-7.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-06#14": {
+  "file": "shots/ch-06-14.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-07#1": {
+  "file": "shots/ch-07-1.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#2": {
+  "file": "shots/ch-07-2.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#5": {
+  "file": "shots/ch-07-5.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#7": {
+  "file": "shots/ch-07-7.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#11": {
+  "file": "shots/ch-07-11.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#14": {
+  "file": "shots/ch-07-14.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-07#17": {
+  "file": "shots/ch-07-17.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-09#1": {
+  "file": "shots/ch-09-1.jpg",
+  "url": "/portal/tasks",
+  "narrow": false
+ },
+ "ch-09#4": {
+  "file": "shots/ch-09-4.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-09#5": {
+  "file": "shots/ch-09-5.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-10#6": {
+  "file": "shots/ch-10-6.jpg",
+  "url": "/portal/organization/departments/structure",
+  "narrow": false
+ },
+ "ch-10#10": {
+  "file": "shots/ch-10-10.jpg",
+  "url": "/portal/organization/approval-deadlines",
+  "narrow": false
+ },
+ "ch-10#12": {
+  "file": "shots/ch-10-12.jpg",
+  "url": "/portal/organization/clause-library",
+  "narrow": false
+ },
+ "ch-10#13": {
+  "file": "shots/ch-10-13.jpg",
+  "url": "/portal/organization/booklet-decisions",
+  "narrow": false
+ },
+ "ch-10#15": {
+  "file": "shots/ch-10-15.jpg",
+  "url": "/portal/organization/leave-policy",
+  "narrow": false
+ },
+ "ch-10#16": {
+  "file": "shots/ch-10-16.jpg",
+  "url": "/portal/organization/legal-regime",
+  "narrow": false
+ },
+ "ch-10#17": {
+  "file": "shots/ch-10-17.jpg",
+  "url": "/portal/organization/law-alignment",
+  "narrow": false
+ },
+ "ch-10#18": {
+  "file": "shots/ch-10-18.jpg",
+  "url": "/portal/organization/law-alignment/documents/837ecaff-182f-4a31-b216-0df270052fcc",
+  "narrow": false
+ },
+ "ch-10#19": {
+  "file": "shots/ch-10-19.jpg",
+  "url": "/portal/organization/financial-control",
+  "narrow": false
+ },
+ "ch-10#21": {
+  "file": "shots/ch-10-21.jpg",
+  "url": "/portal/organization/feedback",
+  "narrow": false
+ },
+ "ch-01#4": {
+  "file": "shots/ch-01-4.jpg",
+  "url": "/portal",
+  "narrow": false
+ },
+ "ch-01#16": {
+  "file": "shots/ch-01-16.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-04#9": {
+  "file": "shots/ch-04-9.jpg",
+  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf",
+  "narrow": false
+ },
+ "ch-04#12": {
+  "file": "shots/ch-04-12.jpg",
+  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
+  "narrow": false
+ },
+ "ch-04#15": {
+  "file": "shots/ch-04-15.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-04#16": {
+  "file": "shots/ch-04-16.jpg",
+  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
+  "narrow": false
+ },
+ "ch-06#5": {
+  "file": "shots/ch-06-5.jpg",
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
+  "narrow": false
+ },
+ "ch-06#8": {
+  "file": "shots/ch-06-8.jpg",
+  "url": "/portal/competitions/ae1663cc-5079-4ff9-aa94-64ba9aa8624e",
+  "narrow": false
+ },
+ "ch-07#19": {
+  "file": "shots/ch-07-19.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
+ },
+ "ch-15#3": {
+  "file": "shots/ch-15-3.jpg",
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "narrow": false
  }
 }

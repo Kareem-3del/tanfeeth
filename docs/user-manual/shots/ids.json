@@ -11,5 +11,12 @@
  "roleId": "f35f49d5-53e9-4bad-8462-7ddb5d1460a4",
  "committeeId": "1c3b4e73-a656-4d81-8cee-b8cd4dfaa26c",
  "offerId": "33735232-8f76-4cb3-8779-d072d2670f34",
- "guaranteeContractId": "bda1ad9a-ec7a-48c7-b53c-75c3670b7948"
+ "guaranteeContractId": "bda1ad9a-ec7a-48c7-b53c-75c3670b7948",
+ "faId": "77cacb74-2772-4d3f-a502-a16cd084a4f2",
+ "faRequestId": "3d3d2e42-05c7-439e-9bf6-f3118b2f4c99",
+ "kpiId": "1bf4f1f0-3057-4497-91a9-2a22146d26c9",
+ "fcReviewId": "f1cd35e7-4d40-4533-bdaa-991b1e91cdb5",
+ "lawDocId": "837ecaff-182f-4a31-b216-0df270052fcc",
+ "noticeId": "5c7d9957-3a25-4b06-adae-2bb752bfd93f",
+ "directiveId": "231ec93d-97df-437e-a637-e8123aa2ded5"
 }

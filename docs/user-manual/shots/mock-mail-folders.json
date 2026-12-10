@@ -1,0 +1,39 @@
+{
+ "items": [
+  {
+   "path": "INBOX",
+   "name": "INBOX",
+   "role": "inbox",
+   "total": 8,
+   "unseen": 2
+  },
+  {
+   "path": "INBOX.Drafts",
+   "name": "Drafts",
+   "role": "drafts",
+   "total": 1,
+   "unseen": 0
+  },
+  {
+   "path": "INBOX.Sent",
+   "name": "Sent",
+   "role": "sent",
+   "total": 14,
+   "unseen": 0
+  },
+  {
+   "path": "INBOX.Junk",
+   "name": "Junk",
+   "role": "junk",
+   "total": 0,
+   "unseen": 0
+  },
+  {
+   "path": "INBOX.Trash",
+   "name": "Trash",
+   "role": "trash",
+   "total": 3,
+   "unseen": 0
+  }
+ ]
+}

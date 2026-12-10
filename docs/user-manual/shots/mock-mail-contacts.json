@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "address": "f.aldosari@build-co.example",
+   "name": "فهد الدوسري",
+   "received": 9,
+   "sent": 4
+  },
+  {
+   "address": "no-reply@etimad.example",
+   "name": "منصة اعتماد",
+   "received": 8,
+   "sent": 3
+  },
+  {
+   "address": "n.alqahtani@entity.gov.sa",
+   "name": "نورة القحطاني",
+   "received": 7,
+   "sent": 2
+  },
+  {
+   "address": "contracts@united-con.example",
+   "name": "شركة الإنشاءات المتحدة",
+   "received": 6,
+   "sent": 4
+  },
+  {
+   "address": "h.almutairi@entity.gov.sa",
+   "name": "هيفاء المطيري",
+   "received": 5,
+   "sent": 3
+  }
+ ]
+}

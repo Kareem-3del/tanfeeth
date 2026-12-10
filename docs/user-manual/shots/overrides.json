@@ -1,6 +1,31 @@
 {
- "ch-00#1": {
+ "ch-00#2": {
   "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c"
+ },
+ "ch-01#3": {
+  "skip": true
+ },
+ "ch-01#9": {
+  "url": "/portal",
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "deviceScaleFactor": 2
+  },
+  "narrow": true,
+  "clicks": []
+ },
+ "ch-01#10": {
+  "url": "/portal",
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "deviceScaleFactor": 2
+  },
+  "narrow": true,
+  "clicks": [
+   "المزيد"
+  ]
  },
  "ch-02#2": {
   "url": "/portal/plan/df833738-a504-4126-ba9a-daa9a8ff8fa4",
@@ -58,30 +83,265 @@
    "تحليل مدعوم بالذكاء الاصطناعي"
   ]
  },
+ "ch-03#0": {},
+ "ch-03#4": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+  "clicks": [
+   "الأساسيات"
+  ]
+ },
+ "ch-03#5": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+  "clicks": [
+   "التصنيف والموقع"
+  ]
+ },
+ "ch-03#6": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+  "clicks": [
+   "العناوين والمواعيد"
+  ]
+ },
+ "ch-03#7": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+  "clicks": [
+   "مراجعة الهيئة"
+  ]
+ },
+ "ch-03#8": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender"
+ },
+ "ch-03#10": {
+  "skip": true
+ },
+ "ch-03#11": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender"
+ },
+ "ch-03#15": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender"
+ },
+ "ch-03#16": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/booklet"
+ },
+ "ch-03#18": {
+  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337",
+  "clicks": [
+   "إنشاء المشروع"
+  ]
+ },
+ "ch-04#1": {
+  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf"
+ },
+ "ch-04#5": {
+  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf",
+  "clicks": [
+   "الاعتمادات"
+  ]
+ },
+ "ch-04#7": {
+  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf",
+  "clicks": [
+   "الاعتمادات",
+   "ابدأ اعتماد الطلب"
+  ]
+ },
+ "ch-04#10": {
+  "url": "/portal/competitions/f47d7dc7-e383-43f2-9dd4-26fb0b8edba7",
+  "clicks": [
+   "الطرح"
+  ]
+ },
+ "ch-04#12": {
+  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5"
+ },
+ "ch-04#13": {
+  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
+  "clicks": [
+   "الطرح"
+  ]
+ },
+ "ch-04#14": {},
+ "ch-04#15": {},
+ "ch-04#16": {
+  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
+  "clicks": [
+   "إجراءات أخرى",
+   "إلغاء المنافسة"
+  ]
+ },
+ "ch-05#0": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
+  "clicks": [
+   "استلام العروض"
+  ]
+ },
+ "ch-05#1": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
+  "clicks": [
+   "رفع العروض"
+  ]
+ },
+ "ch-05#3": {
+  "url": "/portal/competitions/e85aba31-5952-4017-aa6f-3d7e2d915a45/qualification",
+  "clicks": [
+   "المعايير"
+  ]
+ },
+ "ch-05#4": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
+  "clicks": [
+   "التقييم"
+  ]
+ },
+ "ch-05#5": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
+  "clicks": [
+   "الملفات والتحليل"
+  ]
+ },
+ "ch-05#6": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
+  "clicks": [
+   "تفاصيل أخرى"
+  ]
+ },
+ "ch-05#7": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
+  "clicks": [
+   "تقييم العروض"
+  ]
+ },
+ "ch-05#8": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
+  "clicks": [
+   "التقييم",
+   "أشعر المتنافس بالنواقص"
+  ]
+ },
+ "ch-05#9": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
+  "clicks": [
+   "تقييم العروض"
+  ],
+  "scroll": 700
+ },
+ "ch-05#10": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
+  "clicks": [
+   "التقييم"
+  ],
+  "scroll": 500
+ },
+ "ch-05#13": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
+  "clicks": [
+   "تقييم العروض"
+  ],
+  "scroll": 700
+ },
+ "ch-05#14": {
+  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
+  "clicks": [
+   "تقييم العروض"
+  ],
+  "scroll": 1400
+ },
+ "ch-06#0": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
+  "scrollTo": "قرار الترسية"
+ },
+ "ch-06#1": {
+  "scrollTo": "التأهيل اللاحق"
+ },
+ "ch-06#6": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
+ },
+ "ch-06#8": {},
+ "ch-06#9": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
+  "scrollTo": "ما بعد قرار الترسية"
+ },
+ "ch-06#10": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
+ },
+ "ch-06#11": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
+ },
+ "ch-06#12": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
+  "scroll": 3000
+ },
+ "ch-06#13": {
+  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754",
+  "scrollTo": "إعداد العقد"
+ },
+ "ch-06#15": {
+  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754"
+ },
+ "ch-06#16": {
+  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754"
+ },
+ "ch-06#17": {
+  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754",
+  "scrollTo": "توقيعات الأطراف"
+ },
+ "ch-07#3": {
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "clicks": [
+   "البدء 2"
+  ]
+ },
+ "ch-07#6": {
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
+ },
+ "ch-07#8": {
+  "skip": true
+ },
+ "ch-07#9": {
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464/evaluations/new"
+ },
+ "ch-07#10": {
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
+ },
+ "ch-07#12": {
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
+ },
+ "ch-07#13": {
+  "skip": true
+ },
+ "ch-07#15": {
+  "url": "/portal/guarantees/bda1ad9a-ec7a-48c7-b53c-75c3670b7948"
+ },
+ "ch-07#18": {
+  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464",
+  "clicks": [
+   "الاستلام 0"
+  ]
+ },
  "ch-08#11": {
   "skip": true
  },
- "ch-09#1": {
+ "ch-09#2": {
   "skip": true
  },
- "ch-09#3": {
+ "ch-09#7": {
   "clicks": [
    "لجنة التقييم الفني"
   ]
  },
- "ch-09#4": {
+ "ch-09#8": {
   "clicks": [
    "لجنة التقييم الفني",
    "إضافة عضو"
   ]
  },
- "ch-09#7": {
+ "ch-09#11": {
   "skip": true
  },
- "ch-09#8": {
+ "ch-09#12": {
   "skip": true
  },
- "ch-09#9": {
+ "ch-09#13": {
   "skip": true
  },
  "ch-11#2": {
@@ -99,279 +359,203 @@
   },
   "narrow": true
  },
- "ch-01#7": {
-  "url": "/portal",
-  "viewport": {
-   "width": 390,
-   "height": 844,
-   "deviceScaleFactor": 2
-  },
-  "narrow": true,
+ "ch-14#0": {
+  "as": "cdm.sara@example.com"
+ },
+ "ch-14#3": {
+  "as": "itd.manager@example.com"
+ },
+ "ch-14#4": {
+  "as": "proc.manager@example.com"
+ },
+ "ch-14#7": {
+  "as": "maint.majed@example.com"
+ },
+ "ch-14#8": {
+  "as": "hm.salman@example.com",
+  "clicks": [
+   "صندوق الاعتماد",
+   "الطلب في دقيقة"
+  ],
+  "allowMiss": true
+ },
+ "ch-14#9": {
+  "as": "hm.salman@example.com"
+ },
+ "ch-14#10": {
+  "as": "hm.salman@example.com"
+ },
+ "ch-14#11": {
+  "as": "hm.salman@example.com"
+ },
+ "ch-13#0": {
+  "as": "cdm.deputy@example.com"
+ },
+ "ch-13#2": {
+  "as": "cdm.deputy@example.com"
+ },
+ "ch-13#4": {
+  "clicks": [],
+  "scrollTo": "2. مساعد المعادلة"
+ },
+ "ch-13#5": {
+  "clicks": [],
+  "scrollTo": "4. كيف يُحسب"
+ },
+ "@ch-16": {
+  "as": "fc.controller@example.com"
+ },
+ "ch-16#1": {
+  "scrollTo": "مؤشرات تستحق الانتباه",
   "clicks": []
  },
- "ch-01#8": {
-  "url": "/portal",
-  "viewport": {
-   "width": 390,
-   "height": 844,
-   "deviceScaleFactor": 2
-  },
-  "narrow": true,
+ "ch-16#2": {
+  "skip": true
+ },
+ "ch-16#3": {
+  "url": "/portal/financial-control/reviews/42b602a0-e5d0-4a34-8502-a9be82722a5d"
+ },
+ "ch-16#8": {
+  "as": "fc.rep@example.com"
+ },
+ "ch-16#9": {
+  "as": "fc.rep@example.com"
+ },
+ "ch-16#10": {
+  "as": "fc.settings@example.com"
+ },
+ "ch-16#11": {
+  "as": "fc.settings@example.com"
+ },
+ "ch-10#19": {
+  "as": "fc.settings@example.com"
+ },
+ "ch-17#3": {
+  "scrollTo": "الكتالوج",
+  "clicks": []
+ },
+ "ch-17#6": {
+  "url": "/portal/framework-agreements/requests/6bd1b1d7-c693-4ce5-9b8e-4119c865e037"
+ },
+ "ch-17#7": {
+  "url": "/portal/framework-agreements/requests/a9bb0bdc-bfa3-41db-bdce-7a5424a06cd6"
+ },
+ "ch-17#8": {
+  "url": "/portal/framework-agreements/requests/59e98d40-871e-42c3-9e14-85f3bd3db145"
+ },
+ "ch-17#9": {
+  "url": "/portal/framework-agreements/requests/3d3d2e42-05c7-439e-9bf6-f3118b2f4c99"
+ },
+ "ch-12#0": {
+  "as": "cdm.sara@example.com"
+ },
+ "ch-12#1": {
+  "as": "cdm.sara@example.com"
+ },
+ "ch-12#2": {
+  "as": "cdm.sara@example.com"
+ },
+ "ch-12#3": {
+  "as": "cdm.sara@example.com"
+ },
+ "ch-00#1": {},
+ "ch-01#1": {
   "clicks": [
-   "المزيد"
+   "قائمة الحساب",
+   "التحقق بخطوتين"
+  ]
+ },
+ "ch-09#5": {
+  "clicks": [
+   "+",
+   "مهمة"
+  ]
+ },
+ "ch-12#11": {
+  "skip": true
+ },
+ "ch-15#7": {
+  "skip": true
+ },
+ "ch-15#4": {
+  "skip": true
+ },
+ "ch-16#7": {
+  "skip": true
+ },
+ "ch-05#11": {
+  "skip": true
+ },
+ "ch-01#4": {
+  "clicks": [
+   "nav:مساحتي"
   ]
  },
  "ch-01#12": {
   "skip": true
  },
- "ch-01#2": {
-  "skip": true
- },
- "ch-03#0": {},
- "ch-03#1": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+ "ch-01#16": {
   "clicks": [
-   "الأساسيات"
+   "11"
   ]
  },
- "ch-03#2": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
+ "ch-15#3": {
   "clicks": [
-   "التصنيف والموقع"
-  ]
- },
- "ch-03#3": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
-  "clicks": [
-   "العناوين والمواعيد"
-  ]
- },
- "ch-03#4": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender",
-  "clicks": [
-   "مراجعة الهيئة"
-  ]
- },
- "ch-03#5": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender"
- },
- "ch-03#6": {
-  "skip": true
- },
- "ch-03#7": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender"
- },
- "ch-03#8": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender"
- },
- "ch-03#9": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/tender"
- },
- "ch-03#10": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337/booklet"
- },
- "ch-03#11": {
-  "url": "/portal/competitions/b9b0103c-2a9c-4073-a30b-b1c4ec87f337",
-  "clicks": [
-   "إنشاء المشروع"
-  ]
- },
- "ch-04#1": {
-  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf"
- },
- "ch-04#2": {
-  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf",
-  "clicks": [
-   "الاعتمادات"
-  ]
- },
- "ch-04#3": {
-  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf",
-  "clicks": [
-   "الاعتمادات",
-   "ابدأ اعتماد الطلب"
-  ]
- },
- "ch-04#4": {
-  "url": "/portal/competitions/f47d7dc7-e383-43f2-9dd4-26fb0b8edba7",
-  "clicks": [
-   "الطرح"
-  ]
- },
- "ch-04#5": {
-  "url": "/portal/competitions/f47d7dc7-e383-43f2-9dd4-26fb0b8edba7",
-  "clicks": [
-   "الطرح",
-   "انشر إعلان المنافسة"
-  ]
- },
- "ch-04#6": {
-  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
-  "clicks": [
-   "الطرح"
-  ]
- },
- "ch-04#7": {
-  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
-  "clicks": [
-   "الطرح",
-   "كتابة الرد"
-  ]
- },
- "ch-04#8": {
-  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
-  "clicks": [
-   "الطرح",
-   "تسجيل ملحق تعديل"
+   "11"
   ]
  },
  "ch-04#9": {
-  "url": "/portal/competitions/3342d2d1-2577-4c5d-b76e-c89e6586d5d5",
-  "clicks": [
-   "إلغاء المنافسة"
-  ]
- },
- "ch-05#0": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
-  "clicks": [
-   "استلام العروض"
-  ]
- },
- "ch-05#1": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
-  "clicks": [
-   "رفع العروض"
-  ]
- },
- "ch-05#2": {
-  "url": "/portal/competitions/e85aba31-5952-4017-aa6f-3d7e2d915a45/qualification",
-  "clicks": [
-   "المعايير"
-  ]
- },
- "ch-05#3": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
-  "clicks": [
-   "التقييم"
-  ]
- },
- "ch-05#4": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
-  "clicks": [
-   "الملفات والتحليل"
-  ]
- },
- "ch-05#5": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
-  "clicks": [
-   "تفاصيل أخرى"
-  ]
- },
- "ch-05#6": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
-  "clicks": [
-   "تقييم العروض"
-  ]
- },
- "ch-05#7": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
-  "clicks": [
-   "التقييم",
-   "أشعر المتنافس بالنواقص"
-  ]
- },
- "ch-05#8": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
-  "clicks": [
-   "تقييم العروض"
-  ],
-  "scroll": 700
- },
- "ch-05#9": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c/offers/33735232-8f76-4cb3-8779-d072d2670f34",
-  "clicks": [
-   "التقييم"
-  ],
-  "scroll": 500
- },
- "ch-05#10": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
-  "clicks": [
-   "تقييم العروض"
-  ],
-  "scroll": 700
- },
- "ch-05#11": {
-  "url": "/portal/competitions/92ecdbb5-f83e-4dfb-a85f-afa480bb669c",
-  "clicks": [
-   "تقييم العروض"
-  ],
-  "scroll": 1400
- },
- "ch-06#0": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
- },
- "ch-06#1": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
- },
- "ch-06#2": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
- },
- "ch-06#3": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
- },
- "ch-06#4": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
+  "url": "/portal/competitions/c3191be0-30dd-49ba-ae7a-f37110e68fcf"
  },
  "ch-06#5": {
   "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
  },
- "ch-06#6": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
+ "ch-07#19": {
+  "clicks": [
+   "الإغلاق 0"
+  ]
+ },
+ "ch-12#7": {
+  "mock": {
+   "/api/mailbox/messages": "mock-mail-messages.json",
+   "/api/mailbox/folders": "mock-mail-folders.json",
+   "/api/mailbox/contacts": "mock-mail-contacts.json",
+   "/api/mailbox/signature": "mock-mail-signature.json",
+   "/api/mailbox": "mock-mailbox.json"
+  }
+ },
+ "ch-12#8": {
+  "mock": {
+   "/api/mailbox/messages": "mock-mail-messages.json",
+   "/api/mailbox/folders": "mock-mail-folders.json",
+   "/api/mailbox/contacts": "mock-mail-contacts.json",
+   "/api/mailbox/signature": "mock-mail-signature.json",
+   "/api/mailbox": "mock-mailbox.json"
+  }
+ },
+ "ch-06#2": {
+  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0",
+  "scrollTo": "التأهيل اللاحق"
+ },
+ "ch-06#3": {
+  "scroll": 2600
+ },
+ "ch-06#4": {
+  "scroll": 3400
  },
  "ch-06#7": {
-  "url": "/portal/competitions/140616f0-4c9a-46a8-92f8-9094a11bd9a0"
+  "scroll": 1380
  },
- "ch-06#8": {
-  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754"
+ "ch-09#1": {
+  "scroll": 520
  },
- "ch-06#9": {
-  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754"
- },
- "ch-06#10": {
-  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754"
- },
- "ch-06#11": {
-  "url": "/portal/competitions/0a114cb7-c8b3-4cf9-b09e-af5f9081f754"
- },
- "ch-07#1": {
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
- },
- "ch-07#2": {
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
- },
- "ch-07#3": {
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
- },
- "ch-07#6": {
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
- },
- "ch-07#7": {
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
- },
- "ch-07#11": {
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464"
- },
- "ch-07#4": {
+ "ch-09#3": {
   "skip": true
  },
- "ch-07#8": {
+ "ch-03#12": {
   "skip": true
  },
- "ch-07#5": {
-  "url": "/portal/contracts/904f36a0-1f82-4829-bf64-294f5b2b7464/evaluations/new"
- },
- "ch-07#9": {
-  "url": "/portal/guarantees/bda1ad9a-ec7a-48c7-b53c-75c3670b7948"
+ "ch-03#13": {
+  "skip": true
  }
 }

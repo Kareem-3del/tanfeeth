@@ -1,0 +1,53 @@
+{
+ "linked": true,
+ "account": {
+  "email": "a.alqahtani@entity.gov.sa",
+  "provider": "hostinger",
+  "providerLabel": "بريد Hostinger",
+  "imapHost": "mail.entity.gov.sa",
+  "imapPort": 993,
+  "signature": "عبدالله القحطاني\nمدير إدارة العقود",
+  "signatureDesign": {
+   "layout": "classic",
+   "accent": "#00665E",
+   "name": "عبدالله القحطاني",
+   "title": "مدير إدارة العقود",
+   "department": "إدارة العقود والمشتريات",
+   "organization": "الجهة الحكومية",
+   "phone": "0110000000",
+   "note": "",
+   "image": ""
+  },
+  "signatureHtml": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:2px solid #02594d;padding-top:10px;font-family:inherit\"><tr><td style=\"padding-top:10px\"><div style=\"font-weight:700;font-size:15px\">عبدالله القحطاني</div><div style=\"font-size:13px;color:#444\">مدير إدارة العقود · إدارة العقود والمشتريات</div><div style=\"font-size:13px;color:#02594d;font-weight:700\">الجهة الحكومية</div><div style=\"font-size:12px;color:#555\">a.alqahtani@entity.gov.sa | 0110000000</div></td></tr></table>",
+  "linkedAt": "2026-11-13T20:10:39.252Z",
+  "lastCheckedAt": "2026-12-09T15:22:35.760Z",
+  "lastError": null
+ },
+ "accounts": [
+  {
+   "email": "a.alqahtani@entity.gov.sa",
+   "provider": "hostinger",
+   "providerLabel": "بريد Hostinger",
+   "imapHost": "mail.entity.gov.sa",
+   "imapPort": 993,
+   "signature": "عبدالله القحطاني\nمدير إدارة العقود",
+   "signatureDesign": {
+    "layout": "classic",
+    "accent": "#00665E",
+    "name": "عبدالله القحطاني",
+    "title": "مدير إدارة العقود",
+    "department": "إدارة العقود والمشتريات",
+    "organization": "الجهة الحكومية",
+    "phone": "0110000000",
+    "note": "",
+    "image": ""
+   },
+   "signatureHtml": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:2px solid #02594d;padding-top:10px;font-family:inherit\"><tr><td style=\"padding-top:10px\"><div style=\"font-weight:700;font-size:15px\">عبدالله القحطاني</div><div style=\"font-size:13px;color:#444\">مدير إدارة العقود · إدارة العقود والمشتريات</div><div style=\"font-size:13px;color:#02594d;font-weight:700\">الجهة الحكومية</div><div style=\"font-size:12px;color:#555\">a.alqahtani@entity.gov.sa | 0110000000</div></td></tr></table>",
+   "linkedAt": "2026-11-13T20:10:39.252Z",
+   "lastCheckedAt": "2026-12-09T15:22:35.760Z",
+   "lastError": null
+  }
+ ],
+ "canAddAccount": true,
+ "suggestion": null
+}
