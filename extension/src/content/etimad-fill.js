@@ -72,6 +72,35 @@
     return toLatinDigits(String(v == null ? "" : v)).trim();
   }
 
+  // مفتاح مطابقة متسامح: اعتماد يغيّر نصوص الخيارات أحيانًا («ملفين منفصلين»
+  // بدل «ملفين منفصلين ( فني ومالي)»)، فنطابق بلا أقواس ولا علامات وبحروف موحّدة.
+  function looseKey(v) {
+    return normText(v)
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/[\u064B-\u0652\u0640*:.،,\-–—]/g, " ")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /** العنصر الوحيد الذي يطابق النص تسامحًا، أو null عند الغياب أو الالتباس. */
+  function looseFind(items, want, textOf) {
+    const w = looseKey(want);
+    if (!w) return null;
+    const same = items.filter(function (it) { return looseKey(textOf(it)) === w; });
+    if (same.length === 1) return same[0];
+    if (same.length > 1) return null;
+    const near = items.filter(function (it) {
+      const t = looseKey(textOf(it));
+      if (!t) return false;
+      const shorter = t.length < w.length ? t : w;
+      return shorter.length >= 4 && (t.indexOf(w) === 0 || w.indexOf(t) === 0);
+    });
+    return near.length === 1 ? near[0] : null;
+  }
+
   // true / false / null (not boolean-ish)
   function toBool(value) {
     if (value === true || value === false) return value;
@@ -186,6 +215,23 @@
     return "";
   }
 
+  /** نص خيار زر الاختيار نفسه: label الملتف عليه أو النص المجاور له. */
+  function radioLabel(r) {
+    const wrapping = r.closest("label");
+    if (wrapping) return wrapping.textContent || "";
+    if (r.id) {
+      const forLabel = document.querySelector('label[for="' + CSS.escape(r.id) + '"]');
+      if (forLabel) return forLabel.textContent || "";
+    }
+    let n = r.nextSibling;
+    let text = "";
+    while (n && !(n.tagName === "INPUT" && n.type === "radio")) {
+      text += n.textContent || "";
+      n = n.nextSibling;
+    }
+    return text;
+  }
+
   function fillText(el, value) {
     setNativeValue(el, normText(value));
     fireEvents(el, ["input", "change"]);
@@ -203,6 +249,7 @@
         return normText(o.value) === want;
       });
     }
+    if (!match) match = looseFind(options, want, function (o) { return o.textContent; });
     if (!match) return { status: "skipped", detail: "لا يوجد خيار مطابق: " + want.slice(0, 40) };
 
     setNativeValue(el, match.value);
@@ -226,6 +273,7 @@
           return normText(o.value) === want;
         });
       }
+      if (!match) match = looseFind(options, want, function (o) { return o.textContent; });
       if (match) {
         match.selected = true;
         matchedValues.push(match.value);
@@ -236,6 +284,11 @@
     if (!matchedValues.length) {
       return { status: "skipped", detail: "لا توجد خيارات مطابقة (" + wanted.length + " مطلوب)" };
     }
+    // القيمة من تنفيذ هي القائمة كلها: ما اختاره اعتماد أو مسودة سابقة ولم يرد في
+    // المشروع يُلغى، وإلا بقيت مناطق أو أنشطة لم يطلبها أحد.
+    options.forEach(function (o) {
+      o.selected = matchedValues.indexOf(o.value) !== -1;
+    });
     fireEvents(el, ["change"]);
     jquerySync(el, matchedValues);
     const missed = wanted.length - matchedValues.length;
@@ -275,6 +328,7 @@
           return labelTextFor(r).indexOf(want) !== -1;
         });
       }
+      if (!target) target = looseFind(radios, want, radioLabel);
     }
 
     if (!target) return { status: "skipped", detail: "لا يوجد زر مطابق: " + normText(value).slice(0, 40) };
@@ -336,9 +390,76 @@
     return fillText(el, value);
   }
 
+  /**
+   * قائمة وثائق العرض: نكتب كل وثيقة ناقصة في حقلها ونضغط «إضافة» بجانبه
+   * (اعتماد يكتبها في JSON مخفي ويرسم الجدول). لا نحذف ما وضعه اعتماد أو الجهة.
+   */
+  async function fillDocList(meta, key, value) {
+    const hidden = findByName(key)[0];
+    const input = meta.input && document.getElementById(meta.input);
+    const add = input && input.closest(".input-group") && input.closest(".input-group").querySelector("button");
+    if (!hidden || !input || !add) return { status: "skipped", detail: "غير موجود في هذه الصفحة" };
+    const current = function () {
+      try {
+        const list = JSON.parse(hidden.value || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (_e) {
+        return [];
+      }
+    };
+    const wanted = (Array.isArray(value) ? value : String(value).split(/\n+/)).map(normText).filter(Boolean);
+    let added = 0;
+    for (const doc of wanted) {
+      const have = current().map(looseKey);
+      if (have.indexOf(looseKey(doc)) !== -1) continue;
+      setNativeValue(input, doc);
+      fireEvents(input, ["input", "change"]);
+      add.click();
+      await sleep(120);
+      if (current().map(looseKey).indexOf(looseKey(doc)) !== -1) added += 1;
+    }
+    const total = current().length;
+    if (!added) return { status: "filled", detail: "موجودة كلها (" + total + ")" };
+    return { status: "filled", detail: "أضفنا " + added + " — في القائمة " + total };
+  }
+
+  /**
+   * قوائم يعيد اعتماد تحميل خياراتها بعد تغيّر حقل آخر (المنطقة ← المدن، نوع
+   * المنافسة ← سبب الاختيار، النشاط ← الأعمال…). إن لم نجد الخيار ننتظر وصوله.
+   */
+  const DEPENDENT_FIELDS = {
+    TenderCityIDs: true,
+    TenderCountriesIDs: true,
+    ReasonForLimitedTenderTypeId: true,
+    ReasonForPurchaseTenderTypeId: true,
+    TenderConstructionWorkIDs: true,
+    TenderMentainanceRunnigWorkIDs: true,
+    PreQualificationId: true,
+    DirectPurchaseCommitteeMemberId: true,
+    SelectedPreviousExceptionRequestId: true,
+  };
+  const DEPENDENT_WAIT_MS = 4000;
+
   async function fillField(key, value, etimadFields) {
+    let result = await fillFieldOnce(key, value, etimadFields);
+    if (!DEPENDENT_FIELDS[key] || result.status !== "skipped" || !/خيار/.test(result.detail || "")) return result;
+    const until = Date.now() + DEPENDENT_WAIT_MS;
+    while (Date.now() < until) {
+      await sleep(300);
+      result = await fillFieldOnce(key, value, etimadFields);
+      if (result.status === "filled") return result;
+    }
+    if (key === "TenderCityIDs") {
+      const wanted = [].concat(value).join("، ");
+      return { status: "skipped", detail: "المدينة «" + wanted + "» ليست بين مدن المنطقة المختارة في اعتماد — صحّح المنطقة أو المدينة في المشروع" };
+    }
+    return result;
+  }
+
+  async function fillFieldOnce(key, value, etimadFields) {
     const meta = ETIMAD_FIELD_META[key] || {};
     if (meta.control === "data") return { status: "skipped", detail: "حقل قراءة فقط (data)" };
+    if (meta.control === "doclist") return await fillDocList(meta, key, value);
 
     const elements = findField(key);
     if (!elements.length) return { status: "skipped", detail: "غير موجود في هذه الصفحة" };
@@ -390,9 +511,14 @@
     let skipped = 0;
     let failed = 0;
 
-    const keys = Object.keys(etimadFields).filter(function (k) {
-      return !k.endsWith("__calendar");
-    });
+    // القوائم التابعة تُملأ بعد آبائها: اعتماد يعيد تحميلها حين يتغيّر الأب.
+    const keys = Object.keys(etimadFields)
+      .filter(function (k) {
+        return !k.endsWith("__calendar");
+      })
+      .sort(function (a, b) {
+        return (DEPENDENT_FIELDS[a] ? 1 : 0) - (DEPENDENT_FIELDS[b] ? 1 : 0);
+      });
 
     const total = keys.length + (settings.fillCriteria ? 1 : 0);
     let done = 0;
@@ -413,7 +539,9 @@
         status: result.status,
         detail: result.detail || "",
       });
-      await sleep(60); // let Etimad's cascading handlers breathe
+      // نمهل معالجات اعتماد المتتالية بعد كل كتابة فقط؛ الحقول الغائبة عن الصفحة
+      // لا تحتاج انتظارًا (كانت تضيف ثوانيَ لكل خطوة بلا فائدة).
+      if (result.status === "filled") await sleep(60);
     }
 
     // معايير التقييم — واجهة إضافة متكررة، تُنفَّذ بعد الحقول المسطّحة لأن
@@ -491,7 +619,9 @@
 
   const BAR_CSS = [
     ".frame{position:fixed;inset:0;border:2px solid var(--green);pointer-events:none;z-index:2147483646}",
-    ".bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(94vw,760px);padding:7px 8px 7px 8px;padding-inline-start:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px -14px rgba(15,21,20,.22);animation:tnf-drop 260ms cubic-bezier(.22,1,.36,1);overflow:hidden}",
+    ".bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(94vw,760px);padding:7px 8px 7px 8px;padding-inline-start:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px -14px rgba(15,21,20,.22);overflow:hidden}",
+    ".bar.enter{animation:tnf-drop 260ms cubic-bezier(.22,1,.36,1)}",
+    "@media (prefers-reduced-motion:reduce){.bar.enter{animation:none}.progress>i{transition:none}}",
     "@keyframes tnf-drop{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}",
     ".disc{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:var(--green)}",
     ".txt{min-width:0;display:flex;flex-direction:column;line-height:1.35;padding-inline-end:4px}",
@@ -582,16 +712,22 @@
     }
     if (!host) host = UI.createHost("bar", BAR_CSS);
     const root = host.root;
-    Array.prototype.slice.call(root.childNodes).forEach(function (n) {
-      if (n.tagName !== "STYLE") n.remove();
+    // الشريط يُرسم عشرات المرات أثناء التعبئة (مع كل حقل) — نبقي العقد نفسها
+    // ونبدّل محتواها فقط، فلا تُعاد حركة الظهور ولا يقفز شريط التقدم.
+    let wrap = root.querySelector(".tnf");
+    if (!wrap) {
+      wrap = UI.el("div", "tnf");
+      root.appendChild(wrap);
+    }
+    const oldBar = wrap.querySelector(".bar");
+    const oldTrack = oldBar ? oldBar.querySelector(".progress") : null;
+    Array.prototype.slice.call(wrap.childNodes).forEach(function (n) {
+      if (n !== oldBar) n.remove();
     });
-
-    const wrap = UI.el("div", "tnf");
-    root.appendChild(wrap);
     // صفحة يتولاها وضع آخر (استفسارات الموردين…) — لا تعبئة فيها ولا إطار.
     const mode = UI.activeBarMode();
     const controlled = view.auth.signedIn && view.record && !mode;
-    if (controlled) wrap.appendChild(UI.el("div", "frame"));
+    if (controlled) wrap.insertBefore(UI.el("div", "frame"), wrap.firstChild);
 
     if (view.collapsed) {
       const fab = UI.el("button", "fab");
@@ -603,11 +739,18 @@
       fab.addEventListener("click", function () {
         setCollapsed(false);
       });
+      if (oldBar) oldBar.remove();
       wrap.appendChild(fab);
       return;
     }
 
-    const bar = UI.el("div", "bar");
+    const bar = oldBar || UI.el("div", "bar enter");
+    if (oldBar) {
+      bar.classList.remove("enter");
+      Array.prototype.slice.call(bar.childNodes).forEach(function (n) {
+        if (n !== oldTrack) n.remove();
+      });
+    }
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "شريط تنفيذ");
     const disc = UI.el("span", "disc");
@@ -669,6 +812,19 @@
         const again = view.phase === "done" || Boolean(prev);
         acts.appendChild(button("btn btn-primary", again ? "refresh" : "fill", again ? "إعادة التعبئة" : "تعبئة الحقول", function () { fillNow(); }));
       }
+      // صفحتا «جداول الكميات» و«ملفات المنافسة»: أزرار الاستيراد والإرفاق وسطر حالهما.
+      const extra = typeof TNF_EXTRAS !== "undefined" && view.phase !== "filling"
+        ? TNF_EXTRAS.render({ record: view.record, button: button })
+        : null;
+      if (extra) {
+        (extra.actions || []).forEach(function (node) {
+          if (node) acts.appendChild(node);
+        });
+        if (extra.sub) {
+          sub = extra.sub;
+          subTone = extra.tone || "";
+        }
+      }
       acts.appendChild(button("icon-btn", "list", "تفاصيل التعبئة", function () { openPanel("fill"); }));
       acts.appendChild(button("icon-btn", "folder", "تغيير المشروع", function () { openPanel("projects"); }));
       acts.appendChild(button("icon-btn", "sparkles", "المساعد", function () { openPanel("chat"); }));
@@ -690,13 +846,26 @@
 
     const shownProgress = mode ? modeProgress : view.phase === "filling" ? view.progress : null;
     if (view.auth.signedIn && shownProgress != null) {
-      const track = UI.el("div", "progress");
-      const fillEl = document.createElement("i");
-      fillEl.style.width = Math.round(shownProgress * 100) + "%";
-      track.appendChild(fillEl);
+      let track = oldTrack;
+      if (!track) {
+        track = UI.el("div", "progress");
+        track.appendChild(document.createElement("i"));
+      }
+      track.firstChild.style.width = Math.round(shownProgress * 100) + "%";
       bar.appendChild(track);
+    } else if (oldTrack) {
+      oldTrack.remove();
     }
-    wrap.appendChild(bar);
+    if (!bar.parentNode) wrap.appendChild(bar);
+  }
+
+  function updateProgressInPlace() {
+    if (!host || view.collapsed) return false;
+    const bar = host.root.querySelector(".bar");
+    const fillEl = bar && bar.querySelector(".progress > i");
+    if (!fillEl) return false;
+    fillEl.style.width = Math.round(view.progress * 100) + "%";
+    return true;
   }
 
   async function fillNow() {
@@ -712,8 +881,11 @@
     try {
       summary = await runFill(view.record, function (done, total, label) {
         view.progress = total ? done / total : 1;
+        const labelChanged = label !== view.progressLabel;
         view.progressLabel = label;
-        render();
+        // أثناء التعبئة نحدّث السطر وشريط التقدم في مكانهما فقط: إعادة رسم الشريط
+        // مع كل حقل تعيد دوران أيقونة التحميل وتبدو كأن الصفحة ترتجف.
+        if (labelChanged || !updateProgressInPlace()) render();
       });
     } catch (err) {
       console.warn("[Tanfeeth] fill error:", err);

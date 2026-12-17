@@ -70,7 +70,7 @@ const ETIMAD_FIELD_META = {
   NeedInitialGuarantee: { control: "radio", step: "classification" },
   InitialGuaranteePercentage: { control: "number", step: "classification" },
   InitialGuaranteeAddress: { control: "text", step: "classification" },
-  GuaranteeApprovalReferenceId: { control: "text", step: "classification" },
+  GuaranteeApprovalReferenceId: { control: "data", step: "classification" },
   Details: { control: "textarea", step: "classification" },
   TenderConstructionWorkIDs: { control: "multiselect", step: "classification" },
   TenderMentainanceRunnigWorkIDs: { control: "multiselect", step: "classification" },
@@ -96,6 +96,7 @@ const ETIMAD_FIELD_META = {
   OffersDeliveryTime: { control: "text", step: "datesAddresses" },
   NumberOfDaysForReceivingInquiries: { control: "number", step: "datesAddresses" },
   NumberOfDaysForOfferPresentation: { control: "number", step: "datesAddresses" },
+  IsExceptionFromRegularOfferingPeriod: { control: "radio", step: "datesAddresses" },
   AwardingExpectedDate: { control: "date", step: "datesAddresses" },
   StartingBusinessOrServicesDate: { control: "date", step: "datesAddresses" },
   ContractDurationType: { control: "select", step: "datesAddresses" },
@@ -109,13 +110,13 @@ const ETIMAD_FIELD_META = {
   ClassificationFieldId: { control: "select", step: "fragmentation" },
 
   // ── الخطوة ٥: مراجعة هيئة كفاءة الإنفاق (spendingEfficiency) ─────────
-  SpendingEfficiencyAuthorityApprovalFileNetId: { control: "text", step: "spendingEfficiency" },
+  SpendingEfficiencyAuthorityApprovalFileNetId: { control: "data", step: "spendingEfficiency" },
   IsIncludeSymmetricItems: { control: "radio", step: "spendingEfficiency" },
   IsUnitApprovedSymmetricItems: { control: "radio", step: "spendingEfficiency" },
-  SymmetricItemsUnitApprovalFileNetId: { control: "text", step: "spendingEfficiency" },
+  SymmetricItemsUnitApprovalFileNetId: { control: "data", step: "spendingEfficiency" },
   IsIncludeTradeMark: { control: "radio", step: "spendingEfficiency" },
   IsUnitApprovedTradeMark: { control: "radio", step: "spendingEfficiency" },
-  TradeMarkUnitApprovalFileNetId: { control: "text", step: "spendingEfficiency" },
+  TradeMarkUnitApprovalFileNetId: { control: "data", step: "spendingEfficiency" },
 
   // ── الخطوة ٦: جداول الكميات (quantityTables) ─────────────────────────
   HasAlternativeOffer: { control: "radio", step: "quantityTables" },
@@ -132,16 +133,18 @@ const ETIMAD_FIELD_META = {
   AgencyDecalration: { control: "text", step: "bookletFiles" },
   LocalContentMechanismIDs: { control: "multiselect", step: "bookletFiles" },
   IsApplyProvisionsMandatoryList: { control: "checkbox", step: "bookletFiles" },
+  ApproveForWeightLocalContentMethod: { control: "checkbox", step: "bookletFiles" },
   MinimumBaseline: { control: "text", step: "bookletFiles" },
   MinimumPercentageLocalContentTarget: { control: "text", step: "bookletFiles" },
-  StudyMinimumTargetFileNetReferenceId: { control: "text", step: "bookletFiles" },
-  LocalContentAgreementFileNetReferenceId: { control: "text", step: "bookletFiles" },
+  StudyMinimumTargetFileNetReferenceId: { control: "data", step: "bookletFiles" },
+  LocalContentAgreementFileNetReferenceId: { control: "data", step: "bookletFiles" },
   IsSolidarity: { control: "radio", step: "bookletFiles" },
   RequiresSpecializedTechCapabilities: { control: "radio", step: "bookletFiles" },
   MaxTimeToAnswerQuestions: { control: "number", step: "bookletFiles" },
   AlternativeEmailForCommuncation: { control: "text", step: "bookletFiles" },
-  TechnicalOfferDocuments: { control: "data", step: "bookletFiles" },
-  FinancialOfferDocuments: { control: "data", step: "bookletFiles" },
+  // قائمتا وثائق العرض: حقل نص + زر «إضافة» يكتب في JSON مخفي — نضيف بالزر.
+  TechnicalOfferDocuments: { control: "doclist", step: "bookletFiles", input: "TechnicalDoc" },
+  FinancialOfferDocuments: { control: "doclist", step: "bookletFiles", input: "FinanceDoc" },
   DocumentStyle: { control: "textarea", step: "bookletFiles" },
   AllowancePeriodToAddOffersIfNotAddedBeofre: { control: "text", step: "bookletFiles" },
   OffersEvaluationCriteria: { control: "text", step: "bookletFiles" },
@@ -165,6 +168,8 @@ const ETIMAD_FIELD_META = {
   ServicesAndWorkImplementationsMethod: { control: "textarea", step: "bookletFiles" },
   YearsNumberOfProfessionalExperienceForSaudis: { control: "number", step: "bookletFiles" },
   WorkforceSpecifications: { control: "textarea", step: "bookletFiles" },
+  MaterialsSpecifications: { control: "textarea", step: "bookletFiles" },
+  EquipmentsSpecifications: { control: "textarea", step: "bookletFiles" },
   QualitySpecifications: { control: "textarea", step: "bookletFiles" },
   SafetySpecifications: { control: "textarea", step: "bookletFiles" },
   IsIncludeTrainingAndknowledge: { control: "radio", step: "bookletFiles" },
@@ -172,4 +177,21 @@ const ETIMAD_FIELD_META = {
   SpecialConditions: { control: "textarea", step: "bookletFiles" },
   QualificationCriteriaAttachmentNumber: { control: "number", step: "bookletFiles" },
   Attachments: { control: "textarea", step: "bookletFiles" },
+
+  // ── طلب الاستثناء للعلامة التجارية (يظهر في الخطوة ٧ حين تُطلب علامة) ──
+  IsTenderRequiresBrandExceptionRequest: { control: "radio", step: "bookletFiles" },
+  IsTherePreviousExceptionRequest: { control: "radio", step: "bookletFiles" },
+  SelectedPreviousExceptionRequestId: { control: "select", step: "bookletFiles" },
+  GoodsAndServicesName: { control: "text", step: "bookletFiles" },
+  GoodsAndServicesDescription: { control: "text", step: "bookletFiles" },
+  PurchaseFrequency: { control: "select", step: "bookletFiles" },
+  MaxExceptionCount: { control: "number", step: "bookletFiles" },
+  RequestorData: { control: "textarea", step: "bookletFiles" },
+  RejectionConsequences: { control: "textarea", step: "bookletFiles" },
+  ExceptionTechnicalReasons: { control: "textarea", step: "bookletFiles" },
+  WhyEntityNeedThisException: { control: "textarea", step: "bookletFiles" },
+  ReasonsTextForRequestedBrands: { control: "textarea", step: "bookletFiles" },
+
+  // الملفات (موافقات، مرفقات) تُرفع بالرافع لا بالقيمة — مراجعها للقراءة فقط.
+  // «الملفات الداعمة» يملؤها etimad-extras.js بالكراسة ونموذج العقد.
 };

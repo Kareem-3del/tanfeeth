@@ -6,7 +6,7 @@
 // • استفسارات الموردين: سكربت اعتماد يرسل الصفوف المقروءة، والخلفية وحدها تنادي
 //   الخادم برمزها (TNF_INQ_MATCH / TNF_INQ_SYNC / TNF_INQ_INJECTED).
 
-import { apiGet, apiPost, getSession, refreshDirect } from "./shared/api.js";
+import { apiGet, apiPost, authFetch, getSession, refreshDirect } from "./shared/api.js";
 import { ETIMAD_ADD_TENDER_URL, ETIMAD_ORIGIN, KEYS } from "./shared/config.js";
 
 function enablePanelOnActionClick() {
@@ -111,6 +111,59 @@ function answer(promise, sendResponse) {
   return true;
 }
 
+
+// ─────────────────────────────────────── ملفات المنافسة وجداول الكميات ──
+// سكربت اعتماد يطلب ملفًا بنوعه فقط — المسار يُبنى هنا من قائمة ثابتة، فلا
+// تطلب الصفحة أي مسار من الخادم برمز المستخدم.
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ETIMAD_FILES = {
+  booklet: { query: "format=pdf", fallback: "كراسة الشروط والمواصفات.pdf" },
+  contract: { query: "format=pdf&part=contract", fallback: "نموذج العقد.pdf" },
+};
+
+function fileNameOf(disposition, fallback) {
+  const star = /filename\*=UTF-8''([^;]+)/i.exec(disposition || "");
+  if (star) {
+    try {
+      return decodeURIComponent(star[1]);
+    } catch (_e) {
+      /* ignore */
+    }
+  }
+  const plain = /filename="?([^";]+)"?/i.exec(disposition || "");
+  return plain ? plain[1] : fallback;
+}
+
+function toBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function etimadFile(competitionId, kind) {
+  const spec = ETIMAD_FILES[kind];
+  const res = await authFetch("/competitions/" + encodeURIComponent(competitionId) + "/booklet-document/file?" + spec.query, {
+    method: "GET",
+  });
+  if (res.status === 404) return { ok: true, missing: true, kind };
+  if (!res.ok) {
+    return { ok: false, kind, status: res.status, message: res.status === 403 ? "لا صلاحية لقراءة الكراسة" : "تعذر تجهيز الملف (" + res.status + ")" };
+  }
+  const buffer = await res.arrayBuffer();
+  return {
+    ok: true,
+    kind,
+    name: fileNameOf(res.headers.get("content-disposition"), spec.fallback),
+    mime: res.headers.get("content-type") || "application/pdf",
+    size: buffer.byteLength,
+    base64: toBase64(buffer),
+  };
+}
+
 chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   if (!message || typeof message.type !== "string") return false;
 
@@ -196,6 +249,38 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         return false;
       }
       return answer(apiPost("/competitions/etimad-inquiries/injected", { etimadReference: ref, fingerprints }), sendResponse);
+    }
+
+    case "TNF_ETIMAD_BOQ": {
+      if (!fromEtimad(sender)) return false;
+      const id = String(message.competitionId || "");
+      if (!UUID_RE.test(id)) {
+        sendResponse({ ok: false, code: "NO_PROJECT", message: "لا نعرف مشروع تنفيذ لهذه التعبئة — اختر المشروع من جديد." });
+        return false;
+      }
+      apiGet("/competitions/" + encodeURIComponent(id) + "/etimad-fill-payload").then(
+        function (fill) {
+          sendResponse({ ok: true, data: fill.etimadBoq || null });
+        },
+        function (err) {
+          sendResponse(inquiryError(err));
+        }
+      );
+      return true;
+    }
+
+    case "TNF_ETIMAD_FILE": {
+      if (!fromEtimad(sender)) return false;
+      const id = String(message.competitionId || "");
+      const kind = String(message.kind || "");
+      if (!UUID_RE.test(id) || !ETIMAD_FILES[kind]) {
+        sendResponse({ ok: false, code: "BAD_REQUEST", message: "طلب ملف غير معروف." });
+        return false;
+      }
+      etimadFile(id, kind).then(sendResponse, function (err) {
+        sendResponse(inquiryError(err));
+      });
+      return true;
     }
 
     case "TANFEETH_OPEN_ETIMAD":

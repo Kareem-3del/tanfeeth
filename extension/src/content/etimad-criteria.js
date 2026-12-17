@@ -180,7 +180,20 @@ const TNF_CRITERIA = (function () {
     else select.value = match.value;
     select.dispatchEvent(new Event("change", { bubbles: true }));
     if (typeof jquerySync === "function") jquerySync(select, match.value);
-    return true;
+    return match.value || true;
+  }
+
+  /**
+   * «إضافة» في اعتماد يقرأ نموذج Vue (app.criterionName / isLevelTwo /
+   * selectedLevel) لا الحقل نفسه. نكتب الحقل كالمستخدم، ثم نضبط النموذج عبر
+   * جسر الصفحة احتياطًا — إن فات Vue حدثُ الكتابة رجع الزر بلا شيء.
+   */
+  function syncCriteriaModel(model) {
+    try {
+      document.dispatchEvent(new CustomEvent("tanfeeth:criteria-model", { detail: JSON.stringify(model) }));
+    } catch (_e) {
+      /* الجسر غير متاح — يبقى الاعتماد على ربط Vue بالحقل */
+    }
   }
 
   // ───────────────────────────────────────────── نافذة الإضافة (إن وُجدت) ──
@@ -385,6 +398,7 @@ const TNF_CRITERIA = (function () {
         await setAddLevel(true);
         const form = addRowFor("المستوى الثاني") || levelTwoForm;
         setText(form.input, title);
+        syncCriteriaModel({ isLevelTwo: "true", criterionName: title });
         await sleep(120);
         const before = openDialogs();
         form.button.click();
@@ -439,6 +453,11 @@ const TNF_CRITERIA = (function () {
         }
         await sleep(150);
         setText(form3.input, childTitle);
+        syncCriteriaModel({
+          isLevelTwo: "false",
+          criterionName: childTitle,
+          selectedLevel: typeof picked === "string" ? picked : undefined,
+        });
         await sleep(120);
         const before3 = openDialogs();
         form3.button.click();

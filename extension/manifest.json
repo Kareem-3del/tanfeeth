@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "تنفيذ — المساعد والتعبئة في اعتماد",
   "short_name": "تنفيذ",
-  "description": "مساعد تنفيذ الذكي في لوحة جانبية، وتعبئة نموذج المنافسة في اعتماد من بيانات مشروعك، ومزامنة استفسارات الموردين وردودها، وسحب عروض المتنافسين وملفاتها من اعتماد إلى استلام العروض. يتطلب تسجيل الدخول بحساب تنفيذ، ولا يرسل أو يحفظ شيئا في اعتماد نيابة عنك.",
-  "version": "0.4.0",
+  "description": "مساعد تنفيذ في لوحة جانبية: يملأ نموذج المنافسة في اعتماد من بيانات مشروعك، ويزامن استفسارات الموردين، ويسحب العروض.",
+  "version": "0.5.0",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon16.png",
@@ -23,7 +23,10 @@
   "side_panel": {
     "default_path": "src/panel/panel.html"
   },
-  "permissions": ["storage", "sidePanel"],
+  "permissions": [
+    "storage",
+    "sidePanel"
+  ],
   "host_permissions": [
     "https://tenders.etimad.sa/*",
     "https://staging-api.tanfeeth.io/*",
@@ -33,7 +36,11 @@
     "https://tanfeeth.io/*",
     "https://www.tanfeeth.io/*",
     "http://localhost:3002/*",
-    "http://localhost:3010/*"
+    "http://localhost:3010/*",
+    "https://demo.tanfeeth.io/*",
+    "https://demo.tanfeeth.sa/*",
+    "https://tanfeeth.sa/*",
+    "https://www.tanfeeth.sa/*"
   ],
   "background": {
     "service_worker": "src/background.js",
@@ -46,17 +53,27 @@
         "http://localhost:3010/*",
         "https://staging.tanfeeth.io/*",
         "https://tanfeeth.io/*",
-        "https://www.tanfeeth.io/*"
+        "https://www.tanfeeth.io/*",
+        "https://demo.tanfeeth.io/*",
+        "https://demo.tanfeeth.sa/*",
+        "https://tanfeeth.sa/*",
+        "https://www.tanfeeth.sa/*"
       ],
-      "js": ["src/content/ui-kit.js", "src/content/tanfeeth-capture.js"],
+      "js": [
+        "src/content/ui-kit.js",
+        "src/content/tanfeeth-capture.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://tenders.etimad.sa/*"],
+      "matches": [
+        "https://tenders.etimad.sa/*"
+      ],
       "js": [
         "src/content/ui-kit.js",
         "src/content/field-meta.js",
         "src/content/etimad-criteria.js",
+        "src/content/etimad-extras.js",
         "src/content/etimad-fill.js",
         "src/content/etimad-inquiries-parse.js",
         "src/content/etimad-inquiries.js",
@@ -68,18 +85,28 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["src/content/page-bridge.js"],
-      "matches": ["https://tenders.etimad.sa/*"]
+      "resources": [
+        "src/content/page-bridge.js"
+      ],
+      "matches": [
+        "https://tenders.etimad.sa/*"
+      ]
     },
     {
-      "resources": ["fonts/*.woff2"],
+      "resources": [
+        "fonts/*.woff2"
+      ],
       "matches": [
         "https://tenders.etimad.sa/*",
         "http://localhost:3002/*",
         "http://localhost:3010/*",
         "https://staging.tanfeeth.io/*",
         "https://tanfeeth.io/*",
-        "https://www.tanfeeth.io/*"
+        "https://www.tanfeeth.io/*",
+        "https://demo.tanfeeth.io/*",
+        "https://demo.tanfeeth.sa/*",
+        "https://tanfeeth.sa/*",
+        "https://www.tanfeeth.sa/*"
       ]
     }
   ]

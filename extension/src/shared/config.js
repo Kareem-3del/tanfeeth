@@ -8,7 +8,7 @@ export const SERVERS = {
     id: "staging",
     label: "التجريبية",
     api: "https://staging-api.tanfeeth.io/api",
-    web: "https://staging.tanfeeth.io",
+    web: "https://demo.tanfeeth.io",
   },
   prod: {
     id: "prod",
