@@ -579,6 +579,31 @@
       }
     }
 
+    // «المخرجات» و«المصطلحات والتعريفات» — جدولان متكرران في خطوة الكراسة،
+    // يُضافان صفًّا صفًّا بزر «إضافة» الخاص باعتماد (لا حفظ).
+    if (typeof TNF_LISTS !== "undefined") {
+      try {
+        onProgress(done, total, "المخرجات والمصطلحات");
+        const lists = await TNF_LISTS.fill(rawPayload);
+        if (lists.applicable) {
+          lists.rows.forEach(function (r) {
+            if (r.status === "filled") filled += 1;
+            else if (r.status === "failed") failed += 1;
+            else if (r.status !== "note") skipped += 1;
+            rows.push({ key: r.key, step: r.step, status: r.status, detail: r.detail });
+          });
+        }
+      } catch (err) {
+        failed += 1;
+        rows.push({
+          key: "المخرجات والمصطلحات",
+          step: "المخرجات",
+          status: "failed",
+          detail: String(err && err.message ? err.message : err).slice(0, 120),
+        });
+      }
+    }
+
     try {
       console.groupCollapsed(
         "[Tanfeeth → Etimad] " + pageKey() + " — filled " + filled + ", skipped " + skipped + ", failed " + failed

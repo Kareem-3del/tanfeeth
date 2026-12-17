@@ -147,16 +147,37 @@ const TNF_EXTRAS = (function () {
     refreshPageState();
   }
 
-  /** جداول تنفيذ التي تخص نموذج الجدول المفتوح («المواد - تقنية معلومات» ← «المواد»). */
+  // أنواع جداول تنفيذ كما تسميها اعتماد. اسم النموذج في اعتماد يجمع النوع ونوع
+  // الكراسة بأي ترتيب: «المواد - تقنية معلومات»، «توريد عام المواد»، «صيانة وتشغيل
+  // القوى العاملة». الأطول أولًا: «البند المحدد للمواد القابلة للتعويض» ليس «المواد».
+  const BOQ_TYPES = [
+    "البند المحدد للمواد القابلة للتعويض",
+    "الخدمات والمخرجات",
+    "المعدات والأجهزة",
+    "القوى العاملة",
+    "المواد",
+  ];
+
+  /** نوع جدول تنفيذ الذي يخص نموذج اعتماد المفتوح، أو null إن لم يُعرف. */
+  function formType(title) {
+    const form = norm(title);
+    if (!form) return null;
+    for (let i = 0; i < BOQ_TYPES.length; i += 1) {
+      if (form.indexOf(norm(BOQ_TYPES[i])) !== -1) return BOQ_TYPES[i];
+    }
+    return null;
+  }
+
+  /** جداول تنفيذ التي تخص نموذج الجدول المفتوح. */
   function candidates() {
     if (!boq.data || !boq.page) return [];
-    const form = norm(boq.page.formTitle);
+    const type = formType(boq.page.formTitle);
     return boq.data.tables
       .map(function (table, index) {
         return { table: table, index: index };
       })
       .filter(function (c) {
-        return form && form.indexOf(norm(c.table.type)) === 0;
+        return type && norm(c.table.type) === norm(type);
       });
   }
 
@@ -193,8 +214,14 @@ const TNF_EXTRAS = (function () {
         parts.push("اختر «رمز الصنف» لـ" + count(c.table.missingItemCodes, "بند واحد", "بندين", "بنود") + " من «البحث الذكي»");
       }
       if ((boq.page.years || 1) > 1 && policy === "first") parts.push("الكمية في السنة الأولى — وزّع السنوات الأخرى");
+      if (res.emptyColumns && res.emptyColumns.length) {
+        parts.push("أكمل في اعتماد: " + res.emptyColumns.map(function (c) { return "«" + c + "»"; }).join("، ") + " (لا بيانات لها في تنفيذ)");
+      }
       parts.push("راجع ثم «حفظ ومتابعة»");
-      boq.result = { tone: c.table.missingItemCodes ? "warn" : "ok", text: parts.join(" — ") };
+      boq.result = {
+        tone: c.table.missingItemCodes || (res.emptyColumns && res.emptyColumns.length) ? "warn" : "ok",
+        text: parts.join(" — "),
+      };
     } else {
       const reason = res && res.reason;
       let text = IMPORT_ERRORS[reason] || "تعذر الاستيراد";
@@ -237,7 +264,7 @@ const TNF_EXTRAS = (function () {
       return !boq.done[c.index];
     });
     const fileTables = boq.data.fileTables.filter(function (f) {
-      return norm(boq.page.formTitle).indexOf(norm(f.type)) === 0;
+      return norm(f.type) === norm(formType(boq.page.formTitle) || "");
     });
     const filledHere = Object.keys(boq.done).some(function (k) {
       return boq.done[k] === boq.page.tableId;
@@ -264,7 +291,10 @@ const TNF_EXTRAS = (function () {
       out.sub = "استوردنا جداول هذا النوع كلها";
       out.tone = "ok";
     } else {
-      out.sub = "لا جدول «" + (boq.page.formTitle.split(" - ")[0] || "هذا النوع") + "» في المشروع بتنفيذ — انتقل إلى نوع آخر";
+      const type = formType(boq.page.formTitle);
+      out.sub = type
+        ? "لا جدول «" + type + "» في المشروع بتنفيذ — انتقل إلى نوع آخر"
+        : "نموذج «" + (boq.page.formTitle || "هذا الجدول") + "» غير معروف لتنفيذ — أدخل بنوده يدويًا وأخبرنا باسمه";
     }
     if (boq.result) {
       out.sub = boq.result.text;

@@ -407,6 +407,18 @@
       rows: rows.length,
       headerSource: header.source,
       columns: cols.map(function (c) { return c.label; }),
+      // أعمدة نموذج اعتماد التي لا يحمل لها تنفيذ قيمة في أي صف — يكملها المستخدم.
+      emptyColumns: rows.length
+        ? cols
+            .filter(function (col, at) {
+              // «بلد المنشأ» و«شهادة بلد المنشأ» يكتبهما المتنافس في عرضه، لا الجهة.
+              if (col.kind !== "field" || col.last === "رمز الصنف" || /بلد ?المنشا/.test(col.label)) return false;
+              return aoa.slice(header.rows.length).every(function (r) {
+                return r[at] === "" || r[at] == null;
+              });
+            })
+            .map(function (col) { return col.last || col.label; })
+        : [],
     };
   }
 
