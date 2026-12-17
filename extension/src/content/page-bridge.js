@@ -434,4 +434,44 @@
       function (err) { reply("tanfeeth:boq-import-result", msg.reqId, { ok: false, reason: "ERROR", message: String(err && err.message || err) }); }
     );
   });
+
+  // 4) tanfeeth:boq-rename → tanfeeth:boq-rename-result — اسم الجدول في اعتماد باسم
+  //    جدول تنفيذ، بطلب اعتماد نفسه (UpdateTableName) وتحديث عنوانه في الصفحة.
+  async function boqRename(msg) {
+    const tableId = String(msg.tableId || "");
+    const name = String(msg.name || "").replace(/[<>]/g, "").trim().slice(0, 200);
+    const tenderId = vueState().tenderId;
+    if (!tableId || !name || !tenderId) return { ok: false, reason: "BAD_INPUT" };
+    const tokenEl = document.querySelector("input[name=__RequestVerificationToken]");
+    const body = new URLSearchParams();
+    body.append("__RequestVerificationToken", tokenEl ? tokenEl.value : "");
+    const url = "/Tender/UpdateTableName?tableId=" + encodeURIComponent(tableId) +
+      "&tenderId=" + encodeURIComponent(tenderId) + "&tableName=" + encodeURIComponent(name);
+    const res = await fetch(url, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest" },
+      body: body.toString(),
+    });
+    if (!res.ok) return { ok: false, reason: "HTTP_" + res.status };
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-tableid="' + tableId + '"],a[data-tableId="' + tableId + '"]'), function (a) {
+      if (a.closest('[id^="tableHeaderContainer_"]')) a.textContent = name;
+    });
+    const hidden = document.getElementById("TableName_" + tableId);
+    if (hidden) hidden.value = name;
+    const t = openTable();
+    if (t && t.tableId === tableId) {
+      const nameEl = t.scope.querySelector(".tableName");
+      if (nameEl) nameEl.textContent = name;
+    }
+    return { ok: true };
+  }
+
+  document.addEventListener("tanfeeth:boq-rename", function (event) {
+    const msg = parse(event) || {};
+    boqRename(msg).then(
+      function (result) { reply("tanfeeth:boq-rename-result", msg.reqId, result); },
+      function (err) { reply("tanfeeth:boq-rename-result", msg.reqId, { ok: false, reason: "ERROR", message: String(err && err.message || err) }); }
+    );
+  });
 })();

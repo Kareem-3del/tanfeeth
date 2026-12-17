@@ -45,3 +45,20 @@
 - أنواع الجداول (معالج v3 `BOQ_TABLE_TYPES`، الخادم `BOQ_TABLE_COLUMNS`): الأربعة، و«البند المحدد للمواد القابلة للتعويض» لكراسات التشغيل والصيانة.
 - الكراسة تجمع الجداول تحت نوعها بترتيب اعتماد، ولكل جدول «اسم الجدول».
 - حمولة الإضافة (`etimadBoq`) تكتب كل جدول بعناوين أعمدة اعتماد. رمز الصنف يأتي من سجل البنود (الدليل الموحد للتصنيف) ولا يُخمَّن.
+
+## Item codes and automatic import (extension 0.5.4, 2026-12-17)
+
+- Etimad rejects a whole BoQ file if any row in a form with «رمز الصنف» lacks an 8-digit code
+  (verified live: «الرجاء ادخال رمز الصنف صحيح مكون من 8 ارقام»). القوى العاملة and
+  البند المحدد للمواد القابلة للتعويض have no such column.
+- Code order in the fill payload: code written in the row → code the user confirmed in Tanfeeth
+  (`rowMeta.classificationCode`, dialog «رموز الأصناف لاعتماد») → the linked catalogue item's code →
+  an item with the same name → the best suggestion from the unified classification guide
+  (`POST /catalog/classifications/suggest`; text match, then AI picks among the candidates only).
+  Suggested codes are counted per table (`suggestedItemCodes`), and the bar tells the user to review them before «حفظ».
+- `window.Tender.QuantityTableItems` on live Etimad is the list of TABLES; `totalCount` is the row count of the open table.
+- «إضافة جدول» = `addTable(formId, tenderId, years, groupId)` → GET `/Tender/AddNewTable` → opens the new table on the same page.
+  Rename = POST `/Tender/UpdateTableName?tableId&tenderId&tableName` with `__RequestVerificationToken`.
+- 0.5.4 runs the whole step by itself once per competition per session: for each Tanfeeth table it reuses the open empty
+  table of its form or presses «إضافة جدول», waits for it, imports, renames it to the Tanfeeth table name, then moves on.
+  Button «استيراد كل الجداول (N)» runs it again. It never presses «حفظ ومتابعة».
