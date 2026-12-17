@@ -130,10 +130,9 @@
     const url = (vm && vm.resource_url) || "";
     const m = String(url).match(/tenderId=(\d+)/);
     let items = null;
-    if (vm) {
-      if (typeof vm.totalCount === "number" && vm.totalCount > 0) items = vm.totalCount;
-      else if (Array.isArray(vm.QuantityTableItems)) items = vm.QuantityTableItems.length;
-    }
+    // totalCount = بنود الجدول المفتوح. QuantityTableItems في اعتماد الحي قائمة
+    // الجداول نفسها (tableHtml لكل جدول) لا بنودها، فلا تُعدّ بنودًا.
+    if (vm && typeof vm.totalCount === "number" && vm.totalCount > 0) items = vm.totalCount;
     return { tenderId: m ? m[1] : null, items: items };
   }
 
@@ -319,7 +318,13 @@
             const text = String(xhr.responseText || "");
             try {
               const parsed = JSON.parse(text);
-              message = typeof parsed === "string" ? parsed : text;
+              // اعتماد يرد بنص، أو بكائن {message: "توجد مشكلة… العمود (…)، الصف رقم (…)"}.
+              message =
+                typeof parsed === "string"
+                  ? parsed
+                  : parsed && typeof parsed.message === "string"
+                    ? parsed.message
+                    : text;
             } catch (_e) {
               message = /<html/i.test(text) ? "" : text;
             }

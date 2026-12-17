@@ -139,6 +139,8 @@ const TNF_EXTRAS = (function () {
     if (boq.observer) return;
     boq.observer = new MutationObserver(function () {
       if (!boq.busy) refreshPageState();
+      // اعتماد يعيد رسم رؤوس الأنواع أحيانًا فتضيع سماتنا.
+      if (boq.data && !boq.error) markAddButtons();
     });
     // يكفي مراقبة قسم الجداول — باقي صفحة اعتماد يتحرك كثيرًا (قوائم، مؤقتات).
     const input = document.querySelector('input[type="file"][id^="importFile_"]');
@@ -157,6 +159,11 @@ const TNF_EXTRAS = (function () {
     "القوى العاملة",
     "المواد",
   ];
+
+  // نماذج اعتماد التي لا عمود «رمز الصنف» فيها.
+  const CODELESS_TYPES = {};
+  CODELESS_TYPES[norm("القوى العاملة")] = true;
+  CODELESS_TYPES[norm("البند المحدد للمواد القابلة للتعويض")] = true;
 
   /** نوع جدول تنفيذ الذي يخص نموذج اعتماد المفتوح، أو null إن لم يُعرف. */
   function formType(title) {
@@ -232,7 +239,85 @@ const TNF_EXTRAS = (function () {
     UI.requestBarRender();
   }
 
+  // ── تظليل «إضافة جدول» في صفحة اعتماد نفسها ──
+  // الشريط يقول «افتح جدولًا…»؛ هنا نُري المستخدم أين: زر «إضافة جدول» لكل نوع له
+  // في تنفيذ بنود لم تُستورد يأخذ إطارًا برتقاليًا نابضًا، وعنوان النوع يأخذ شارة
+  // بعدد البنود. سمات وCSS فقط — لا نضيف عناصر داخل شجرة Vue في اعتماد.
+  const HINT_CSS =
+    "button[data-tnf-add]{box-shadow:0 0 0 3px #f59e0b !important;animation:tnf-add-pulse 1.6s ease-out infinite}" +
+    "@keyframes tnf-add-pulse{0%{box-shadow:0 0 0 3px #f59e0b,0 0 0 3px rgba(245,158,11,.5)}" +
+    "70%{box-shadow:0 0 0 3px #f59e0b,0 0 0 12px rgba(245,158,11,0)}100%{box-shadow:0 0 0 3px #f59e0b,0 0 0 3px rgba(245,158,11,0)}}" +
+    "a[data-tnf-hint]::after{content:attr(data-tnf-hint);display:inline-block;margin-inline-start:12px;padding:2px 10px;" +
+    "border:1px solid #f59e0b;border-radius:999px;background:#fff7e6;color:#92400e;font-size:12px;font-weight:600;" +
+    "line-height:20px;vertical-align:middle;white-space:nowrap}" +
+    "@media (prefers-reduced-motion:reduce){button[data-tnf-add]{animation:none}}";
+
+  function pendingByType() {
+    const out = {};
+    if (!boq.data) return out;
+    boq.data.tables.forEach(function (table, index) {
+      if (boq.done[index] || !table.rows || !table.rows.length) return;
+      const type = formType(table.type);
+      if (!type) return;
+      out[type] = out[type] || { tables: 0, rows: 0 };
+      out[type].tables += 1;
+      out[type].rows += table.rows.length;
+    });
+    return out;
+  }
+
+  function setAttr(el, name, value) {
+    if (!el) return;
+    if (value == null) {
+      if (el.hasAttribute(name)) el.removeAttribute(name);
+    } else if (el.getAttribute(name) !== value) {
+      el.setAttribute(name, value);
+    }
+  }
+
+  function markAddButtons() {
+    if (!document.getElementById("tnf-boq-hint-css")) {
+      const style = document.createElement("style");
+      style.id = "tnf-boq-hint-css";
+      style.textContent = HINT_CSS;
+      (document.head || document.documentElement).appendChild(style);
+    }
+    const pending = boq.busy ? {} : pendingByType();
+    // الجدول المفتوح فارغ ومن نوع له بنود: زر الاستيراد في الشريط هو الخطوة التالية.
+    const openType = boq.page && !boq.page.items ? formType(boq.page.formTitle) : null;
+    const buttons = document.querySelectorAll('button[onclick^="addTable("]');
+    Array.prototype.forEach.call(buttons, function (button) {
+      const type = formType(button.getAttribute("data-original-title") || button.getAttribute("title") || "");
+      const need = type && pending[type] && type !== openType ? pending[type] : null;
+      const heading = document.getElementById("collapse_" + button.id);
+      setAttr(button, "data-tnf-add", need ? "1" : null);
+      setAttr(
+        heading,
+        "data-tnf-hint",
+        need
+          ? "تنفيذ: " + count(need.rows, "بند واحد", "بندان", "بنود") +
+              (need.tables > 1 ? " في " + count(need.tables, "جدول", "جدولين", "جداول") : "") +
+              " — اضغط «إضافة جدول»"
+          : null
+      );
+    });
+  }
+
+  function clearAddButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tnf-add],[data-tnf-hint]"), function (el) {
+      el.removeAttribute("data-tnf-add");
+      el.removeAttribute("data-tnf-hint");
+    });
+  }
+
   function renderBoq(ctx) {
+    const out = boqView(ctx);
+    if (boq.data && !boq.error) markAddButtons();
+    else clearAddButtons();
+    return out;
+  }
+
+  function boqView(ctx) {
     loadBoq(ctx.record);
     watchBoqPage();
     const out = { actions: [], sub: "", tone: "" };
@@ -257,7 +342,10 @@ const TNF_EXTRAS = (function () {
       return out;
     }
     if (!boq.page) {
-      out.sub = "افتح جدولًا في اعتماد («إضافة جدول» تحت النوع) ليظهر زر الاستيراد";
+      const types = Object.keys(pendingByType());
+      out.sub = types.length
+        ? "اضغط «إضافة جدول» المظلَّل بالبرتقالي تحت " + types.map(function (t) { return "«" + t + "»"; }).join(" و") + " ثم افتح الجدول ليظهر زر الاستيراد"
+        : "افتح جدولًا في اعتماد («إضافة جدول» تحت النوع) ليظهر زر الاستيراد";
       return out;
     }
     const list = candidates().filter(function (c) {
@@ -274,7 +362,17 @@ const TNF_EXTRAS = (function () {
     } else if (filledHere) {
       // سطر النتيجة يظهر أدناه، ولا زر استيراد ثانٍ إلى الجدول نفسه.
     } else if (boq.page.items) {
-      out.sub = "«" + (boq.page.tableName || "الجدول") + "» فيه " + boq.page.items + " بند — للاستيراد أضف جدولًا فارغًا";
+      out.sub = "«" + (boq.page.tableName || "الجدول") + "» فيه " + count(boq.page.items, "بند واحد", "بندان", "بنود") + " — للاستيراد اضغط «إضافة جدول» المظلَّل لجدول فارغ";
+    } else if (list.length && list[0].table.missingItemCodes && !CODELESS_TYPES[norm(list[0].table.type)]) {
+      // اعتماد يرفض الملف كله إن خلا صف واحد من «رمز الصنف» (٨ أرقام) — لا نرسل
+      // ملفًا نعرف أنه سيُرفض.
+      const next = list[0];
+      out.sub =
+        "اعتماد يشترط «رمز الصنف» (٨ أرقام) لكل بند، و" +
+        count(next.table.missingItemCodes, "بند واحد", "بندان", "بنود") +
+        " من " + count(next.table.rows.length, "بند واحد", "بندين", "بنود") +
+        " في " + tableLabel(next.table) + " بلا رمز — اربطها بالدليل الموحد للتصنيف في تنفيذ ثم أعد التعبئة";
+      out.tone = "warn";
     } else if (list.length) {
       // زر واحد: الشريط لا يتسع لأكثر من ذلك مع العنوان وسطر الحال.
       const next = list[0];
