@@ -62,3 +62,6 @@
 - 0.5.4+ runs the whole step by itself once per competition per session: for each Tanfeeth table it reuses the open empty table, or (0.5.5) opens an existing tab still named «اسم الجدول» under its form, or
   table of its form or presses «إضافة جدول», waits for it, imports, renames it to the Tanfeeth table name, then moves on.
   Button «استيراد كل الجداول (N)» runs it again. It never presses «حفظ ومتابعة».
+- 0.5.6: «ملفات المنافسة» attaches the booklet and contract form by itself once per competition per session, after Etimad's
+  uploader is built. Etimad's uploader takes one file per pick (`_multiple = "False"`) and rebuilds its input after each
+  pick, so files go one at a time into the current input. A file whose name is already attached is skipped.

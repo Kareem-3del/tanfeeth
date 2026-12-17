@@ -706,13 +706,30 @@ const TNF_EXTRAS = (function () {
       UI.requestBarRender();
       return;
     }
-    const dt = new DataTransfer();
-    ready.forEach(function (f) { dt.items.add(f); });
-    input.files = dt.files;
-    input.dispatchEvent(new Event("change", { bubbles: true }));
-    files.result = { tone: "", text: "يرفع اعتماد " + count(ready.length, "ملفًا", "ملفين", "ملفات") + "…" };
-    UI.requestBarRender();
-    const outcome = await waitUploads(ready.map(function (f) { return f.name; }), 120000);
+    // رافع اعتماد يقبل ملفًا واحدًا في كل اختيار (_multiple = "False") ويبني حقلًا
+    // جديدًا بعد كل اختيار — فنعطيه الملفات واحدًا واحدًا، كلٌّ في حقله الحالي.
+    const outcome = { ok: 0, failed: 0, timeout: false, notStarted: false };
+    for (let i = 0; i < ready.length; i += 1) {
+      const field = attachInput();
+      if (!field) {
+        outcome.notStarted = true;
+        break;
+      }
+      files.result = { tone: "", text: "يرفع اعتماد «" + ready[i].name + "» (" + (i + 1) + "/" + ready.length + ")…" };
+      UI.requestBarRender();
+      const dt = new DataTransfer();
+      dt.items.add(ready[i]);
+      field.files = dt.files;
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+      const one = await waitUploads([ready[i].name], 120000);
+      outcome.ok += one.ok;
+      outcome.failed += one.failed;
+      if (one.timeout) outcome.timeout = true;
+      if (one.notStarted) {
+        outcome.notStarted = true;
+        break;
+      }
+    }
     files.busy = false;
     const parts = [];
     if (outcome.ok) parts.push("أرفقنا " + count(outcome.ok, "ملفًا", "ملفين", "ملفات") + " في «الملفات الداعمة»");
@@ -723,8 +740,36 @@ const TNF_EXTRAS = (function () {
     UI.requestBarRender();
   }
 
+  // يرفق وحده مرة لكل منافسة في الجلسة حين تُفتح صفحة الملفات — والزر يعيدها.
+  function maybeAutoAttach(record) {
+    if (files.busy || files.result) return;
+    const competitionId = record.meta && record.meta.competitionId;
+    if (!competitionId) return;
+    const flag = "tnf-attach-auto:" + competitionId + ":" + record.savedAt + ":" + location.pathname;
+    try {
+      if (sessionStorage.getItem(flag)) return;
+      sessionStorage.setItem(flag, "1");
+    } catch (_e) {
+      return;
+    }
+    // رافع اعتماد (FineUploader) يُبنى بعد تحميل الصفحة؛ ملفٌ يُعطى قبله يضيع.
+    const started = Date.now();
+    (function wait() {
+      const box = document.getElementById("attach_attachement_div");
+      const ready = document.readyState === "complete" && box && box.querySelector(".qq-uploader, .qq-upload-list");
+      if (ready) {
+        setTimeout(function () { attachFiles(record); }, 1200);
+      } else if (Date.now() - started < 30000) {
+        setTimeout(wait, 500);
+      } else {
+        try { sessionStorage.removeItem(flag); } catch (_e) { /* الزر يبقى */ }
+      }
+    })();
+  }
+
   function renderFiles(ctx) {
     if (!attachInput()) return null;
+    maybeAutoAttach(ctx.record);
     const out = { actions: [], sub: "", tone: "" };
     if (files.busy) {
       out.actions.push(ctx.button("btn btn-primary", "loader", "جار الإرفاق", function () {}, { spin: true, disabled: true }));
