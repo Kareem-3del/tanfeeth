@@ -59,6 +59,6 @@
 - `window.Tender.QuantityTableItems` on live Etimad is the list of TABLES; `totalCount` is the row count of the open table.
 - «إضافة جدول» = `addTable(formId, tenderId, years, groupId)` → GET `/Tender/AddNewTable` → opens the new table on the same page.
   Rename = POST `/Tender/UpdateTableName?tableId&tenderId&tableName` with `__RequestVerificationToken`.
-- 0.5.4 runs the whole step by itself once per competition per session: for each Tanfeeth table it reuses the open empty
+- 0.5.4+ runs the whole step by itself once per competition per session: for each Tanfeeth table it reuses the open empty table, or (0.5.5) opens an existing tab still named «اسم الجدول» under its form, or
   table of its form or presses «إضافة جدول», waits for it, imports, renames it to the Tanfeeth table name, then moves on.
   Button «استيراد كل الجداول (N)» runs it again. It never presses «حفظ ومتابعة».

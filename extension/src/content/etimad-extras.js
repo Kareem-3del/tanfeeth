@@ -291,6 +291,20 @@ const TNF_EXTRAS = (function () {
     return null;
   }
 
+  /** تبويب جدول بالاسم الافتراضي تحت نوعه، لم نستعمله بعد. */
+  function spareTab(type, used) {
+    const button = addButtonFor(type);
+    if (!button) return null;
+    const links = document.querySelectorAll("#tableHeaderContainer_" + button.id + " li a");
+    for (let i = 0; i < links.length; i += 1) {
+      const a = links[i];
+      const id = a.getAttribute("data-tableid") || a.getAttribute("data-tableId");
+      if (!id || id === "0" || used[id]) continue;
+      if (norm(a.textContent) === norm("اسم الجدول")) return a;
+    }
+    return null;
+  }
+
   async function pageState() {
     const state = await ask("tanfeeth:boq-state", {}, 6000);
     return state && state.ok ? state : null;
@@ -334,7 +348,23 @@ const TNF_EXTRAS = (function () {
         continue;
       }
       let state = await pageState();
-      const reuse = state && formType(state.formTitle) === type && !state.items && !used[state.tableId];
+      let reuse = state && formType(state.formTitle) === type && !state.items && !used[state.tableId];
+      if (!reuse) {
+        // جدول فارغ موجود تحت النوع (اسمه الافتراضي «اسم الجدول»): نفتحه بدل إضافة غيره.
+        const spare = spareTab(type, used);
+        if (spare) {
+          auto.step = "(" + (i + 1) + "/" + list.length + ") نفتح الجدول الفارغ تحت «" + type + "»…";
+          UI.requestBarRender();
+          const wanted = spare.getAttribute("data-tableid") || spare.getAttribute("data-tableId");
+          spare.click();
+          const opened = await waitForTable(function (s) { return String(s.tableId) === String(wanted); }, 15000);
+          used[wanted] = true; // لا نجرّبه مرة ثانية فارغًا كان أو لا
+          if (opened && !opened.items && formType(opened.formTitle) === type) {
+            state = opened;
+            reuse = true;
+          }
+        }
+      }
       if (!reuse) {
         const button = addButtonFor(type);
         if (!button) {
