@@ -93,26 +93,31 @@ const TNF_EXTRAS = (function () {
     page: null, // حال الجدول المفتوح من page-bridge
     busy: false,
     result: null, // { tone, text }
-    done: {}, // فهرس جدول تنفيذ → معرّف جدول اعتماد الذي استُورد إليه
+    done: {}, // هوية جدول تنفيذ (النوع|الاسم) → معرّف جدول اعتماد الذي استُورد إليه
+    competitionId: null,
     observer: null,
   };
 
-  // ما استوردناه يبقى بعد إعادة تحميل الصفحة — فلا نضيف الجدول نفسه مرتين.
-  function doneKey(key) {
-    return "tnf-boq-done:" + key + ":" + location.pathname;
+  // ما استوردناه: هوية جدول تنفيذ → معرّف جدول اعتماد. يُحفظ لكل مشروع، ولا يُصدَّق
+  // إلا إن كان في صفحة اعتماد الحالية تبويبٌ بهذا المعرّف (جدولٌ حُذف أو منافسةٌ أخرى
+  // في اعتماد = غير مستورد). مصدرُ الحقيقة صفحةُ اعتماد، والقائمة اختصارٌ لها.
+  function doneKey(competitionId) {
+    return "tnf-boq-done:" + (competitionId || "");
   }
-  function readDone(key) {
+  function readDone(competitionId) {
     try {
-      return JSON.parse(sessionStorage.getItem(doneKey(key)) || "{}") || {};
+      return JSON.parse(localStorage.getItem(doneKey(competitionId)) || "{}") || {};
     } catch (_e) {
       return {};
     }
   }
-  function saveDone() {
+  /** يدمج مع المحفوظ (تبويبٌ آخر قد كتب) ثم يحفظ. */
+  function saveDone(competitionId, done) {
     try {
-      sessionStorage.setItem(doneKey(boq.key), JSON.stringify(boq.done));
+      const merged = Object.assign(readDone(competitionId), done);
+      localStorage.setItem(doneKey(competitionId), JSON.stringify(merged));
     } catch (_e) {
-      /* لا تخزين — يبقى في الذاكرة */
+      /* لا تخزين — تبويبات اعتماد تكفي */
     }
   }
 
@@ -127,9 +132,12 @@ const TNF_EXTRAS = (function () {
     boq.key = key;
     boq.data = null;
     boq.error = "";
-    boq.done = readDone(key);
     boq.result = null;
     const competitionId = record.meta && record.meta.competitionId;
+    boq.competitionId = competitionId || null;
+    boq.done = readDone(competitionId);
+    auto.summary = null;
+    auto.summaryTable = null;
     if (!competitionId) {
       boq.error = "اختر المشروع من الإضافة من جديد لنقرأ جداول كمياته";
       return;
@@ -150,6 +158,11 @@ const TNF_EXTRAS = (function () {
       const state = await ask("tanfeeth:boq-state", {}, 4000);
       const before = JSON.stringify(boq.page);
       boq.page = state && state.ok ? state : null;
+      // نتيجة التشغيل تبقى حتى يفتح المستخدم جدولًا آخر.
+      if (auto.summary && !auto.running && boq.page) {
+        if (auto.summaryTable == null) auto.summaryTable = boq.page.tableId;
+        else if (auto.summaryTable !== boq.page.tableId) auto.summary = null;
+      }
       if (JSON.stringify(boq.page) !== before) UI.requestBarRender();
     }, 500);
   }
@@ -234,8 +247,8 @@ const TNF_EXTRAS = (function () {
     );
     boq.busy = false;
     if (res && res.ok) {
-      boq.done[c.index] = boq.page.tableId;
-      saveDone();
+      boq.done[tableIdentity(c, boq.data)] = boq.page.tableId;
+      saveDone(boq.competitionId, boq.done);
       const parts = ["استوردنا " + count(res.rows, "بندًا واحدًا", "بندين", "بنود") + " من " + tableLabel(c.table)];
       if (c.table.missingItemCodes) {
         parts.push("اختر «رمز الصنف» لـ" + count(c.table.missingItemCodes, "بند واحد", "بندين", "بنود") + " من «البحث الذكي»");
@@ -260,14 +273,67 @@ const TNF_EXTRAS = (function () {
   }
 
 
-  // ── التعبئة التلقائية: كل جداول تنفيذ بضغطة واحدة ──
-  // لكل جدول: «إضافة جدول» تحت نوعه (أو الجدول الفارغ المفتوح من نوعه)، ننتظر أن
-  // يفتحه اعتماد، نستورد بنوده، ونسميه باسمه في تنفيذ، ثم التالي. لا نضغط «حفظ
-  // ومتابعة» — المراجعة والحفظ للمستخدم.
-  const auto = { running: false, step: "", summary: null };
+  // ── التعبئة التلقائية: كل جداول تنفيذ بلا ضغطة ──
+  // لكل جدول تنفيذ: مستوردٌ مؤكَّد (تبويبه في اعتماد) يُتخطّى. تبويبٌ باسمه نفتحه:
+  // فيه بنود = مستورد، فارغ = نستورد إليه. وإلا فالجدول الفارغ المفتوح من نوعه، أو
+  // تبويبٌ فارغ باسمه الافتراضي «اسم الجدول»، أو «إضافة جدول». نسمّيه باسمه في تنفيذ
+  // قبل الاستيراد — فاستيرادٌ يكمله اعتماد بعد المهلة لا يُكرَّر. لا نضغط «حفظ ومتابعة».
+  const auto = { running: false, step: "", summary: null, summaryTable: null };
 
   function sleep(ms) {
     return new Promise(function (r) { setTimeout(r, ms); });
+  }
+
+  /** الاسم كما يحفظه اعتماد: بلا <> وبحدّ طوله — ليطابق التبويبُ ما أرسلناه. */
+  function cleanName(text) {
+    return String(text || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 190);
+  }
+
+  /** اسم الجدول في اعتماد: اسمه في تنفيذ، ويُرقَّم إن تكرر في النوع نفسه. */
+  function targetName(c, data) {
+    if (!data) return "";
+    const type = formType(c.table.type);
+    const base = function (t) { return cleanName((t.name || "").trim() || t.type); };
+    const mine = base(c.table);
+    let seen = 0;
+    let total = 0;
+    data.tables.forEach(function (t, i) {
+      if (formType(t.type) !== type || norm(base(t)) !== norm(mine)) return;
+      total += 1;
+      if (i <= c.index) seen += 1;
+    });
+    return total > 1 ? cleanName(mine.slice(0, 180) + " (" + seen + ")") : mine;
+  }
+
+  /** هوية جدول تنفيذ — نوعه واسمه، لا موضعه في القائمة. */
+  function tableIdentity(c, data) {
+    return formType(c.table.type) + "|" + norm(targetName(c, data));
+  }
+
+  function headerTabs(type) {
+    const button = addButtonFor(type);
+    if (!button) return [];
+    return Array.prototype.slice.call(document.querySelectorAll("#tableHeaderContainer_" + button.id + " li a"));
+  }
+
+  function tabId(a) {
+    return a.getAttribute("data-tableid") || a.getAttribute("data-tableId");
+  }
+
+  /** مستوردٌ مؤكَّد: سجّلناه، وتبويبه بالمعرّف نفسه ما زال في صفحة اعتماد هذه. */
+  function verifiedDone(c, data, done) {
+    const id = done[tableIdentity(c, data)];
+    if (!id) return false;
+    return headerTabs(formType(c.table.type)).some(function (a) { return tabId(a) === String(id); });
+  }
+
+  /** تبويب اعتماد الذي يحمل اسم هذا الجدول (قد يكون مستوردًا، أو سمّيناه ولم يكتمل). */
+  function namedTab(c, data, used) {
+    const want = norm(targetName(c, data));
+    return headerTabs(formType(c.table.type)).find(function (a) {
+      const id = tabId(a);
+      return id && id !== "0" && !(used && used[id]) && norm(a.textContent) === want;
+    }) || null;
   }
 
   function importable(table) {
@@ -275,32 +341,30 @@ const TNF_EXTRAS = (function () {
       !(table.missingItemCodes && !CODELESS_TYPES[norm(table.type)]);
   }
 
+  /** جداول تنفيذ غير المستوردة المؤكَّدة — تشمل ما له تبويبٌ باسمه (يُفحص عند التشغيل). */
   function pendingTables() {
     if (!boq.data) return [];
-    return boq.data.tables
+    const data = boq.data;
+    return data.tables
       .map(function (table, index) { return { table: table, index: index }; })
-      .filter(function (c) { return !boq.done[c.index] && c.table.rows && c.table.rows.length; });
+      .filter(function (c) {
+        if (!c.table.rows || !c.table.rows.length || !formType(c.table.type)) return false;
+        return !verifiedDone(c, data, boq.done);
+      });
+  }
+
+  /** ما لا أثر له في اعتماد أصلًا (لا مؤكَّد ولا تبويب باسمه) — يستحق البدء وحده. */
+  function untouchedTables() {
+    const data = boq.data;
+    return pendingTables().filter(function (c) { return !namedTab(c, data, null); });
   }
 
   function addButtonFor(type) {
+    if (!type) return null;
     const buttons = document.querySelectorAll('button[onclick^="addTable("]');
     for (let i = 0; i < buttons.length; i += 1) {
       const b = buttons[i];
       if (formType(b.getAttribute("data-original-title") || b.getAttribute("title") || "") === type) return b;
-    }
-    return null;
-  }
-
-  /** تبويب جدول بالاسم الافتراضي تحت نوعه، لم نستعمله بعد. */
-  function spareTab(type, used) {
-    const button = addButtonFor(type);
-    if (!button) return null;
-    const links = document.querySelectorAll("#tableHeaderContainer_" + button.id + " li a");
-    for (let i = 0; i < links.length; i += 1) {
-      const a = links[i];
-      const id = a.getAttribute("data-tableid") || a.getAttribute("data-tableId");
-      if (!id || id === "0" || used[id]) continue;
-      if (norm(a.textContent) === norm("اسم الجدول")) return a;
     }
     return null;
   }
@@ -310,21 +374,52 @@ const TNF_EXTRAS = (function () {
     return state && state.ok ? state : null;
   }
 
+  /** فارغ فعلًا: لا شاشة تحميل، ولا بنود في Vue، ولا صفوف مرسومة. */
+  function isEmpty(state) {
+    return Boolean(state) && !state.loading && !state.items && !state.rows;
+  }
+
+  /**
+   * ينتظر جدولًا يحقق الشرط ويبقى عليه ثلاث قراءات متتالية (الجدول نفسه، العدد نفسه)
+   * — جدولٌ يُحمَّل يبدو فارغًا لحظة.
+   */
   async function waitForTable(test, timeoutMs) {
     const started = Date.now();
+    let streak = 0;
+    let last = null;
     while (Date.now() - started < timeoutMs) {
-      await sleep(800);
+      await sleep(700);
       const state = await pageState();
-      if (state && test(state)) {
-        await sleep(600); // يكمل اعتماد رسم الجدول
-        return (await pageState()) || state;
+      if (state && !state.loading && test(state)) {
+        const same = last && last.tableId === state.tableId && last.items === state.items && last.rows === state.rows;
+        streak = same ? streak + 1 : 1;
+        last = state;
+        if (streak >= 3) return state;
+      } else {
+        streak = 0;
+        last = null;
       }
     }
     return null;
   }
 
+  /** يفتح تبويبًا وينتظره مستقرًا. */
+  async function openTab(a) {
+    const wanted = tabId(a);
+    a.click();
+    return waitForTable(function (s) { return String(s.tableId) === String(wanted); }, 20000);
+  }
+
+  // أسباب تعني أن الصفحة نفسها غير جاهزة — لا نكمل فنضيف جداول فارغة بلا فائدة.
+  const STOP_REASONS = { NO_XLSX: true, NO_HEADER: true, TABLE_CHANGED: true, TIMEOUT: true, ERROR: true };
+
   async function runAll() {
     if (auto.running || boq.busy || !boq.data) return;
+    // لقطة المشروع عند البدء: تبديل المشروع في أثناء التشغيل لا يكتب في سجلّ غيره.
+    const runKey = boq.key;
+    const data = boq.data;
+    const competitionId = boq.competitionId;
+    const done = boq.done;
     const list = pendingTables();
     if (!list.length) return;
     auto.running = true;
@@ -332,113 +427,179 @@ const TNF_EXTRAS = (function () {
     boq.result = null;
     auto.summary = null;
     const used = {};
-    Object.keys(boq.done).forEach(function (k) { used[boq.done[k]] = true; });
+    Object.keys(done).forEach(function (k) { used[done[k]] = true; });
     const ok = [];
+    const already = [];
     const notes = [];
+    const retried = {};
     let suggested = 0;
-    let stopped = false;
-    for (let i = 0; i < list.length && !stopped; i += 1) {
-      const c = list[i];
-      const type = formType(c.table.type);
-      const label = tableLabel(c.table);
-      auto.step = "(" + (i + 1) + "/" + list.length + ") " + label;
-      UI.requestBarRender();
-      if (!importable(c.table)) {
-        notes.push(label + ": " + count(c.table.missingItemCodes, "بند", "بندان", "بنود") + " بلا «رمز الصنف» — اعتمد رموزها في تنفيذ");
-        continue;
+    const alive = function () { return boq.key === runKey; };
+    try {
+      const first = await pageState();
+      if (first && first.hasXlsx === false) {
+        notes.push(IMPORT_ERRORS.NO_XLSX);
+        try { sessionStorage.removeItem(autoFlag()); } catch (_e) { /* */ }
+        return;
       }
-      let state = await pageState();
-      let reuse = state && formType(state.formTitle) === type && !state.items && !used[state.tableId];
-      if (!reuse) {
-        // جدول فارغ موجود تحت النوع (اسمه الافتراضي «اسم الجدول»): نفتحه بدل إضافة غيره.
-        const spare = spareTab(type, used);
-        if (spare) {
-          auto.step = "(" + (i + 1) + "/" + list.length + ") نفتح الجدول الفارغ تحت «" + type + "»…";
-          UI.requestBarRender();
-          const wanted = spare.getAttribute("data-tableid") || spare.getAttribute("data-tableId");
-          spare.click();
-          const opened = await waitForTable(function (s) { return String(s.tableId) === String(wanted); }, 15000);
-          used[wanted] = true; // لا نجرّبه مرة ثانية فارغًا كان أو لا
-          if (opened && !opened.items && formType(opened.formTitle) === type) {
-            state = opened;
-            reuse = true;
-          }
-        }
-      }
-      if (!reuse) {
-        const button = addButtonFor(type);
-        if (!button) {
-          notes.push(label + ": لا نموذج «" + type + "» في هذه المنافسة باعتماد");
-          continue;
-        }
-        const before = state ? state.tableId : null;
-        auto.step = "(" + (i + 1) + "/" + list.length + ") نضيف جدولًا تحت «" + type + "»…";
-        UI.requestBarRender();
-        button.click();
-        state = await waitForTable(function (s) {
-          return s.tableId !== before && !used[s.tableId] && formType(s.formTitle) === type && !s.items;
-        }, 30000);
-        if (!state) {
-          notes.push(label + ": لم يفتح اعتماد الجدول الجديد — أعد المحاولة");
-          stopped = true;
+      for (let i = 0; i < list.length; i += 1) {
+        if (!alive()) {
+          notes.push("تغيّر المشروع المختار — توقفنا");
           break;
         }
-      }
-      boq.page = state;
-      auto.step = "(" + (i + 1) + "/" + list.length + ") نستورد " + count(c.table.rows.length, "بندًا", "بندين", "بنود") + " إلى " + label + "…";
-      UI.requestBarRender();
-      const policy = c.table.type === "القوى العاملة" ? "repeat" : "first";
-      const res = await ask("tanfeeth:boq-import", { tableId: state.tableId, rows: c.table.rows, policy: policy }, 120000);
-      if (res && res.ok) {
-        used[state.tableId] = true;
-        boq.done[c.index] = state.tableId;
-        saveDone();
-        ok.push(c);
-        suggested += c.table.suggestedItemCodes || 0;
-        const name = (c.table.name || "").trim() || c.table.type;
-        await ask("tanfeeth:boq-rename", { tableId: state.tableId, name: name }, 15000);
-        if (res.emptyColumns && res.emptyColumns.length) {
-          notes.push(label + ": أكمل " + res.emptyColumns.map(function (x) { return "«" + x + "»"; }).join("، "));
+        const c = list[i];
+        const type = formType(c.table.type);
+        const label = tableLabel(c.table);
+        const name = targetName(c, data);
+        const identity = tableIdentity(c, data);
+        const step = "(" + (i + 1) + "/" + list.length + ") ";
+        auto.step = step + label;
+        UI.requestBarRender();
+        if (!importable(c.table)) {
+          notes.push(label + ": " + count(c.table.missingItemCodes, "بند", "بندان", "بنود") + " بلا «رمز الصنف» — اعتمد رموزها في تنفيذ");
+          continue;
         }
-        await sleep(1200);
-      } else {
-        const reason = res && res.reason;
-        let text = IMPORT_ERRORS[reason] || "تعذر الاستيراد";
-        if (reason === "ETIMAD_REJECTED") text = "رفضه اعتماد" + (res.message ? ": " + res.message : "");
-        // الجدول الفارغ يبقى ويُعاد استعماله في المحاولة التالية.
-        notes.push(label + ": " + text);
+        let target = null;
+
+        // ٠) تبويبٌ باسمه: فيه بنود = مستورد من قبل، فارغ = نستورد إليه.
+        const named = namedTab(c, data, used);
+        if (named) {
+          auto.step = step + "نتحقق من «" + name + "» في اعتماد…";
+          UI.requestBarRender();
+          const opened = await openTab(named);
+          if (!alive()) break;
+          if (opened && formType(opened.formTitle) === type) {
+            used[opened.tableId] = true;
+            if (!isEmpty(opened)) {
+              done[identity] = opened.tableId;
+              saveDone(competitionId, done);
+              already.push(c);
+              continue;
+            }
+            target = opened;
+          }
+        }
+
+        // ١) الجدول المفتوح إن كان من نوعه وفارغًا (بعد أن يستقر).
+        let state = null;
+        if (!target) {
+          state = await waitForTable(function () { return true; }, 8000);
+          if (state && formType(state.formTitle) === type && isEmpty(state) && !used[state.tableId]) target = state;
+        }
+
+        // ٢) تبويب فارغ تحت النوع باسمه الافتراضي.
+        if (!target) {
+          const spare = headerTabs(type).find(function (a) {
+            const id = tabId(a);
+            return id && id !== "0" && !used[id] && norm(a.textContent) === norm("اسم الجدول");
+          });
+          if (spare) {
+            auto.step = step + "نفتح الجدول الفارغ تحت «" + type + "»…";
+            UI.requestBarRender();
+            const opened = await openTab(spare);
+            if (opened && isEmpty(opened) && formType(opened.formTitle) === type) target = opened;
+            else used[tabId(spare)] = true; // فيه بنود أو لم يُفتح — لا نعود إليه
+          }
+        }
+
+        // ٣) «إضافة جدول» تحت النوع.
+        if (!target) {
+          const button = addButtonFor(type);
+          if (!button) {
+            notes.push(label + ": لا نموذج «" + type + "» في هذه المنافسة باعتماد");
+            continue;
+          }
+          const before = state ? state.tableId : null;
+          auto.step = step + "نضيف جدولًا تحت «" + type + "»…";
+          UI.requestBarRender();
+          button.click();
+          target = await waitForTable(function (s) {
+            return s.tableId !== before && !used[s.tableId] && formType(s.formTitle) === type && isEmpty(s);
+          }, 30000);
+          if (!target) {
+            notes.push(label + ": لم يفتح اعتماد الجدول الجديد فارغًا — توقفنا، أعد المحاولة بالزر");
+            break;
+          }
+        }
+        if (!alive()) break;
+
+        // نسمّيه أولًا: إن أكمل اعتماد الاستيراد بعد المهلة عرفناه باسمه ولم نكرره.
+        if (norm(target.tableName || "") !== norm(name)) {
+          const renamed = await ask("tanfeeth:boq-rename", { tableId: target.tableId, name: name }, 15000);
+          if (!renamed || !renamed.ok) notes.push(label + ": لم نسمّه — سمّه «" + name + "» في اعتماد");
+        }
+
+        boq.page = target;
+        auto.step = step + "نستورد " + count(c.table.rows.length, "بندًا", "بندين", "بنود") + " إلى " + label + "…";
+        UI.requestBarRender();
+        const policy = c.table.type === "القوى العاملة" ? "repeat" : "first";
+        const res = await ask("tanfeeth:boq-import", { tableId: target.tableId, rows: c.table.rows, policy: policy }, 150000);
+        used[target.tableId] = true;
+        if (res && res.ok) {
+          done[identity] = target.tableId;
+          saveDone(competitionId, done);
+          ok.push(c);
+          suggested += c.table.suggestedItemCodes || 0;
+          if (res.emptyColumns && res.emptyColumns.length) {
+            notes.push(label + ": أكمل " + res.emptyColumns.map(function (x) { return "«" + x + "»"; }).join("، "));
+          }
+          await waitForTable(function (s) { return String(s.tableId) === String(target.tableId); }, 8000);
+        } else {
+          const reason = (res && res.reason) || "ERROR";
+          if (reason === "NOT_EMPTY" && !retried[i]) {
+            retried[i] = true; // جدولٌ امتلأ تحتنا — نعيد هذا الجدول في جدول آخر
+            i -= 1;
+            continue;
+          }
+          let text = IMPORT_ERRORS[reason] || "تعذر الاستيراد";
+          if (reason === "ETIMAD_REJECTED") text = "رفضه اعتماد" + (res.message ? ": " + res.message : "");
+          notes.push(label + ": " + text);
+          if (STOP_REASONS[reason]) {
+            notes.push("توقفنا — راجع الجدول ثم اضغط «استيراد كل الجداول»");
+            break;
+          }
+          // رفضٌ من اعتماد: الجدول باسمه وفارغ — يعود إليه التشغيل التالي.
+        }
       }
+    } catch (err) {
+      console.warn("[Tanfeeth] boq auto:", err);
+      notes.push("خطأ غير متوقع — أعد المحاولة بالزر");
+    } finally {
+      auto.running = false;
+      boq.busy = false;
+      auto.step = "";
+      if (alive()) {
+        const parts = [];
+        if (ok.length) {
+          const rows = ok.reduce(function (n, c) { return n + c.table.rows.length; }, 0);
+          parts.push("استوردنا " + count(rows, "بندًا", "بندين", "بنود") + " في " + count(ok.length, "جدول", "جدولين", "جداول"));
+        }
+        if (already.length) parts.push(count(already.length, "جدول", "جدولان", "جداول") + " في اعتماد من قبل");
+        if (suggested) parts.push(count(suggested, "رمز صنف مقترح", "رمزا صنف مقترحان", "رموز صنف مقترحة") + " من الدليل الموحد — راجعها");
+        if (!parts.length && !notes.length) parts.push("لا جديد للاستيراد");
+        auto.summary = {
+          tone: notes.length || suggested ? "warn" : "ok",
+          text: parts.concat(notes).concat(ok.length ? ["راجع الجداول ثم «حفظ ومتابعة» بنفسك"] : []).join(" — "),
+        };
+        auto.summaryTable = null;
+      }
+      refreshPageState();
+      UI.requestBarRender();
     }
-    auto.running = false;
-    boq.busy = false;
-    auto.step = "";
-    const parts = [];
-    if (ok.length) {
-      const rows = ok.reduce(function (n, c) { return n + c.table.rows.length; }, 0);
-      parts.push("استوردنا " + count(rows, "بندًا", "بندين", "بنود") + " في " + count(ok.length, "جدول", "جدولين", "جداول"));
-    }
-    if (suggested) parts.push(count(suggested, "رمز صنف مقترح", "رمزا صنف مقترحان", "رموز صنف مقترحة") + " من الدليل الموحد — راجعها");
-    auto.summary = {
-      tone: notes.length || suggested ? "warn" : "ok",
-      text: parts.concat(notes).concat(["راجع الجداول ثم «حفظ ومتابعة» بنفسك"]).join(" — "),
-    };
-    refreshPageState();
-    UI.requestBarRender();
   }
 
-  // يبدأ وحده مرة لكل منافسة في الجلسة حين تُفتح صفحة الكميات وفيها ما يُستورد.
+  function autoFlag() {
+    return "tnf-boq-auto:" + boq.competitionId + ":" + location.pathname + location.search;
+  }
+
+  // يبدأ وحده مرة لكل منافسة في الجلسة حين تُفتح صفحة الكميات وفيها جدولٌ لا أثر له
+  // في اعتماد. وما بعد ذلك (تحقق من تبويبات باسمها، إعادة) بالزر.
   function maybeAutoStart() {
-    if (auto.running || auto.summary || !boq.data || !boq.key) return;
-    const flag = "tnf-boq-auto:" + boq.key + ":" + location.pathname;
-    try {
-      if (sessionStorage.getItem(flag)) return;
-    } catch (_e) {
-      return;
-    }
-    if (!pendingTables().some(function (c) { return importable(c.table); })) return;
+    if (auto.running || boq.busy || auto.summary || !boq.data || !boq.competitionId) return;
+    if (!untouchedTables().some(function (c) { return importable(c.table); })) return;
     if (!document.querySelector('button[onclick^="addTable("]')) return;
     try {
-      sessionStorage.setItem(flag, "1");
+      if (sessionStorage.getItem(autoFlag())) return;
+      sessionStorage.setItem(autoFlag(), "1");
     } catch (_e) {
       return;
     }
@@ -461,8 +622,8 @@ const TNF_EXTRAS = (function () {
   function pendingByType() {
     const out = {};
     if (!boq.data) return out;
-    boq.data.tables.forEach(function (table, index) {
-      if (boq.done[index] || !table.rows || !table.rows.length) return;
+    untouchedTables().forEach(function (c) {
+      const table = c.table;
       const type = formType(table.type);
       if (!type) return;
       out[type] = out[type] || { tables: 0, rows: 0 };
@@ -548,7 +709,7 @@ const TNF_EXTRAS = (function () {
       return out;
     }
     maybeAutoStart();
-    const pendingAll = pendingTables();
+    const pendingAll = pendingTables().filter(function (c) { return importable(c.table); });
     if (pendingAll.length && !boq.busy) {
       out.actions.push(ctx.button("btn btn-primary", "upload", "استيراد كل الجداول (" + pendingAll.length + ")", function () {
         runAll();
@@ -572,7 +733,7 @@ const TNF_EXTRAS = (function () {
       return out;
     }
     const list = candidates().filter(function (c) {
-      return !boq.done[c.index];
+      return !verifiedDone(c, boq.data, boq.done) && !namedTab(c, boq.data, null);
     });
     const fileTables = boq.data.fileTables.filter(function (f) {
       return norm(f.type) === norm(formType(boq.page.formTitle) || "");
@@ -630,10 +791,11 @@ const TNF_EXTRAS = (function () {
 
   const files = { busy: false, result: null };
 
+  /** أسماء الملفات المرفقة فعلًا: قائمة اعتماد المحفوظة ورفعاتنا الناجحة — لا الفاشلة. */
   function attachedNames() {
     const box = document.getElementById("attach_attachement_div");
     if (!box) return [];
-    return Array.prototype.slice.call(box.querySelectorAll(".file_uploader_message a, .qq-upload-file")).map(function (a) {
+    return Array.prototype.slice.call(box.querySelectorAll(".file_uploader_message a, .qq-upload-success .qq-upload-file")).map(function (a) {
       return norm(a.textContent);
     });
   }
@@ -645,31 +807,61 @@ const TNF_EXTRAS = (function () {
     return new File([bytes], res.name, { type: res.mime || "application/pdf" });
   }
 
-  /** ينتظر حتى ينهي رافع اعتماد ملفاتنا (نجاحًا أو فشلًا). */
-  function waitUploads(names, timeoutMs) {
+  /** الاسم نفسه — أو مختصرًا كما يعرضه رافع اعتماد («أول…آخر»). */
+  function sameFileName(shown, full) {
+    if (shown === full) return true;
+    const cut = shown.split(/\.\.\.|…/);
+    if (cut.length !== 2) return false;
+    return full.indexOf(cut[0]) === 0 && full.slice(-cut[1].length) === cut[1] && cut[0].length + cut[1].length >= 8;
+  }
+
+  /** ينتظر أن يثبت عدد روابط المرفقات (رابط ملفٍ سابق قد يتأخر) — حتى ٣ ثوانٍ. */
+  async function settleLinks() {
+    let last = savedLinks();
+    for (let k = 0; k < 6; k += 1) {
+      await sleep(500);
+      const now = savedLinks();
+      if (now === last) return;
+      last = now;
+    }
+  }
+
+  function uploadItems() {
     const box = document.getElementById("attach_attachement_div");
-    const wanted = names.map(norm);
+    return box ? Array.prototype.slice.call(box.querySelectorAll(".qq-upload-list li")) : [];
+  }
+
+  function savedLinks() {
+    const box = document.getElementById("attach_attachement_div");
+    return box ? box.querySelectorAll(".file_uploader_message a").length : 0;
+  }
+
+  /**
+   * ينتظر نتيجة ملفٍ واحد سُلّم لرافع اعتماد: سطرٌ جديد في قائمة الرفع (بعد اللقطة)
+   * ينجح أو يفشل، أو رابطٌ جديد في قائمة المرفقات. لا نطابق بالاسم — قد يختصره اعتماد.
+   */
+  function waitOneUpload(beforeItems, beforeLinks, timeoutMs) {
     return new Promise(function (resolve) {
       const started = Date.now();
       (function poll() {
-        const items = box ? Array.prototype.slice.call(box.querySelectorAll(".qq-upload-list li")) : [];
-        const mine = items.filter(function (li) {
-          const name = li.querySelector(".qq-upload-file");
-          return name && wanted.indexOf(norm(name.textContent)) !== -1;
+        const fresh = uploadItems().filter(function (li) { return beforeItems.indexOf(li) === -1; });
+        const done = fresh.find(function (li) {
+          return li.classList.contains("qq-upload-success") || li.classList.contains("qq-upload-fail");
         });
-        const ok = mine.filter(function (li) { return li.classList.contains("qq-upload-success"); }).length;
-        const failed = mine.filter(function (li) { return li.classList.contains("qq-upload-fail"); }).length;
-        const linked = attachedNames().filter(function (n) { return wanted.indexOf(n) !== -1; }).length;
-        if (ok + failed >= wanted.length || linked >= wanted.length) {
-          resolve({ ok: Math.max(ok, linked), failed: failed });
+        if (done) {
+          resolve(done.classList.contains("qq-upload-success") ? "ok" : "failed");
           return;
         }
-        if (!mine.length && !linked && Date.now() - started > 8000) {
-          resolve({ ok: 0, failed: 0, notStarted: true });
+        if (!fresh.length && savedLinks() > beforeLinks) {
+          resolve("ok");
+          return;
+        }
+        if (!fresh.length && Date.now() - started > 8000) {
+          resolve("notStarted");
           return;
         }
         if (Date.now() - started > timeoutMs) {
-          resolve({ ok: Math.max(ok, linked), failed: failed, timeout: true });
+          resolve("timeout");
           return;
         }
         setTimeout(poll, 700);
@@ -678,9 +870,22 @@ const TNF_EXTRAS = (function () {
   }
 
   async function attachFiles(record) {
+    if (files.busy || !attachInput()) return;
+    try {
+      await attachFilesUnsafe(record);
+    } catch (err) {
+      console.warn("[Tanfeeth] attach:", err);
+      files.result = { tone: "warn", text: "تعذر الإرفاق — أعد المحاولة بالزر" };
+    } finally {
+      files.busy = false;
+      UI.requestBarRender();
+    }
+  }
+
+  async function attachFilesUnsafe(record) {
     const input = attachInput();
     const competitionId = record.meta && record.meta.competitionId;
-    if (files.busy || !input) return;
+    if (!input) return;
     if (!competitionId) {
       files.result = { tone: "warn", text: "اختر المشروع من الإضافة من جديد لنجهّز ملفاته" };
       UI.requestBarRender();
@@ -697,7 +902,7 @@ const TNF_EXTRAS = (function () {
       const label = kind === "booklet" ? "الكراسة" : "نموذج العقد";
       if (!res || !res.ok) notes.push(label + ": " + ((res && res.message) || "تعذر تجهيزها"));
       else if (res.missing) notes.push(kind === "booklet" ? "لا كراسة للمشروع بعد — أكملها في تنفيذ" : "لا نموذج عقد منفصل");
-      else if (present.indexOf(norm(res.name)) !== -1) notes.push(label + " مرفقة من قبل");
+      else if (present.some(function (shown) { return sameFileName(shown, norm(res.name)); })) notes.push(label + " مرفقة من قبل");
       else ready.push(fileFrom(res));
     }
     if (!ready.length) {
@@ -717,18 +922,23 @@ const TNF_EXTRAS = (function () {
       }
       files.result = { tone: "", text: "يرفع اعتماد «" + ready[i].name + "» (" + (i + 1) + "/" + ready.length + ")…" };
       UI.requestBarRender();
+      await settleLinks();
+      const beforeItems = uploadItems();
+      const beforeLinks = savedLinks();
       const dt = new DataTransfer();
       dt.items.add(ready[i]);
       field.files = dt.files;
       field.dispatchEvent(new Event("change", { bubbles: true }));
-      const one = await waitUploads([ready[i].name], 120000);
-      outcome.ok += one.ok;
-      outcome.failed += one.failed;
-      if (one.timeout) outcome.timeout = true;
-      if (one.notStarted) {
+      const one = await waitOneUpload(beforeItems, beforeLinks, 120000);
+      if (one === "ok") outcome.ok += 1;
+      else if (one === "failed") outcome.failed += 1;
+      else if (one === "timeout") outcome.timeout = true;
+      else {
+        // الرافع لم يستلم حتى الملف الأول — الملف التالي لن يُستلم أيضًا.
         outcome.notStarted = true;
         break;
       }
+      await sleep(400); // يبني الرافع حقله الجديد
     }
     files.busy = false;
     const parts = [];
@@ -745,7 +955,7 @@ const TNF_EXTRAS = (function () {
     if (files.busy || files.result) return;
     const competitionId = record.meta && record.meta.competitionId;
     if (!competitionId) return;
-    const flag = "tnf-attach-auto:" + competitionId + ":" + record.savedAt + ":" + location.pathname;
+    const flag = "tnf-attach-auto:" + competitionId + ":" + location.pathname + location.search;
     try {
       if (sessionStorage.getItem(flag)) return;
       sessionStorage.setItem(flag, "1");

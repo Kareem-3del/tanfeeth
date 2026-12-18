@@ -273,6 +273,13 @@
     const header = domHeader(t.table);
     const cols = header ? describeColumns(header) : [];
     const years = cols.filter(function (c) { return c.kind === "quantity"; }).length || 1;
+    // صفوف الجدول المرسومة، وشاشة «جار التحميل» في اعتماد: جدولٌ يُحمَّل يبدو فارغًا.
+    const body = t.table && t.table.tBodies && t.table.tBodies[0];
+    const rows = body ? Array.prototype.filter.call(body.rows, function (tr) { return tr.cells.length > 1; }).length : 0;
+    const loader = document.getElementById("LoadingSite");
+    // ‏#LoadingSite ثابت الموضع (offsetParent دائمًا null) — يُحكم بالعرض والشفافية.
+    const ls = loader ? getComputedStyle(loader) : null;
+    const loading = Boolean(ls && ls.display !== "none" && ls.visibility !== "hidden" && Number(ls.opacity) > 0.05 && loader.getClientRects().length > 0);
     return {
       ok: true,
       tableId: t.tableId,
@@ -281,6 +288,8 @@
       tableName: t.tableName,
       tenderId: vs.tenderId,
       items: vs.items,
+      rows: rows,
+      loading: loading,
       years: years,
       columns: cols.map(function (c) { return c.label; }),
       hasXlsx: Boolean(window.XLSX),
@@ -366,6 +375,9 @@
     if (!t || t.tableId !== String(msg.tableId)) return { ok: false, reason: "TABLE_CHANGED" };
     const vs = vueState();
     if (vs.items) return { ok: false, reason: "NOT_EMPTY", items: vs.items };
+    const body = t.table && t.table.tBodies && t.table.tBodies[0];
+    const drawn = body ? Array.prototype.filter.call(body.rows, function (tr) { return tr.cells.length > 1; }).length : 0;
+    if (drawn) return { ok: false, reason: "NOT_EMPTY", items: drawn };
 
     const pageHeader = domHeader(t.table);
     const years = pageHeader ? describeColumns(pageHeader).filter(function (c) { return c.kind === "quantity"; }).length || 1 : 1;
@@ -454,8 +466,12 @@
       body: body.toString(),
     });
     if (!res.ok) return { ok: false, reason: "HTTP_" + res.status };
-    Array.prototype.forEach.call(document.querySelectorAll('a[data-tableid="' + tableId + '"],a[data-tableId="' + tableId + '"]'), function (a) {
-      if (a.closest('[id^="tableHeaderContainer_"]')) a.textContent = name;
+    // صفحة دخول أو خطأ بحالة 200 ليست حفظًا.
+    const answer = await res.text();
+    if (/<html|<!doctype/i.test(answer) || /"(success|isSuccess)"\s*:\s*false/i.test(answer)) return { ok: false, reason: "REJECTED" };
+    const safeId = window.CSS && CSS.escape ? CSS.escape(tableId) : tableId.replace(/[^0-9]/g, "");
+    Array.prototype.forEach.call(document.querySelectorAll('[id^="tableHeaderContainer_"] a.nav-link[data-tableid="' + safeId + '"]'), function (a) {
+      a.textContent = name;
     });
     const hidden = document.getElementById("TableName_" + tableId);
     if (hidden) hidden.value = name;

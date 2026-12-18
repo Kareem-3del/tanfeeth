@@ -65,3 +65,16 @@
 - 0.5.6: «ملفات المنافسة» attaches the booklet and contract form by itself once per competition per session, after Etimad's
   uploader is built. Etimad's uploader takes one file per pick (`_multiple = "False"`) and rebuilds its input after each
   pick, so files go one at a time into the current input. A file whose name is already attached is skipped.
+- 0.5.7 (two review passes, tested offline on the saved Etimad pages; still to be checked on live Etimad):
+  - Etimad's tabs are the record of what is imported. A table counts as done only if the Etimad tab id we saved is still
+    under its form (a deleted table, or another Etimad tender, is imported again). A tab with the table's name is opened
+    first: rows in it = already imported, skipped; empty = imported into.
+  - A table is "empty" only after three equal readings with no loading screen, no Vue items and no drawn rows; the page
+    bridge also refuses to import into a table with drawn rows.
+  - The table is renamed before the import, so an import Etimad finishes after our 150 s wait is not imported twice.
+  - The run keeps its project snapshot; switching project mid-run stops it without writing into the other project.
+  - Page-level failures (no xlsx reader, no header, table changed, timeout) stop the run; Etimad rejecting one table does not.
+  - Attachments: each file is tracked by the new upload-list entry it creates, failed uploads do not count as attached,
+    names Etimad shortens («أول...آخر») still match, and the bar always leaves its busy state.
+  - Same-name tables are numbered «(n)» by order; inserting one before another in Tanfeeth and resending can shift the
+    numbers (needs a stable table id from the backend).
