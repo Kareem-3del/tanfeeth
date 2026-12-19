@@ -3,7 +3,7 @@
   "name": "تنفيذ — المساعد والتعبئة في اعتماد",
   "short_name": "تنفيذ",
   "description": "مساعد تنفيذ في لوحة جانبية: يملأ نموذج المنافسة في اعتماد من بيانات مشروعك، ويزامن استفسارات الموردين، ويسحب العروض.",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon16.png",
@@ -39,6 +39,7 @@
     "http://localhost:3010/*",
     "https://demo.tanfeeth.io/*",
     "https://demo.tanfeeth.sa/*",
+    "https://sport-demo.tanfeeth.sa/*",
     "https://tanfeeth.sa/*",
     "https://www.tanfeeth.sa/*"
   ],
@@ -56,6 +57,7 @@
         "https://www.tanfeeth.io/*",
         "https://demo.tanfeeth.io/*",
         "https://demo.tanfeeth.sa/*",
+        "https://sport-demo.tanfeeth.sa/*",
         "https://tanfeeth.sa/*",
         "https://www.tanfeeth.sa/*"
       ],
@@ -106,6 +108,7 @@
         "https://www.tanfeeth.io/*",
         "https://demo.tanfeeth.io/*",
         "https://demo.tanfeeth.sa/*",
+        "https://sport-demo.tanfeeth.sa/*",
         "https://tanfeeth.sa/*",
         "https://www.tanfeeth.sa/*"
       ]

@@ -10,6 +10,12 @@ export const SERVERS = {
     api: "https://staging-api.tanfeeth.io/api",
     web: "https://demo.tanfeeth.io",
   },
+  sport: {
+    id: "sport",
+    label: "الرياضة",
+    api: "https://sport-demo.tanfeeth.sa/api",
+    web: "https://sport-demo.tanfeeth.sa",
+  },
   prod: {
     id: "prod",
     label: "الإنتاج",
