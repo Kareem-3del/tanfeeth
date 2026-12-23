@@ -1,5 +1,5 @@
 // تنفيذ — اللوحة الجانبية: الغلاف، والحالة المشتركة، والتنقل بين الشاشات.
-// بدون جلسة لا يظهر إلا تسجيل الدخول. بعد الدخول: المساعد · المشاريع · التعبئة · الاستفسارات · العروض،
+// بدون جلسة لا يظهر إلا تسجيل الدخول. بعد الدخول: المساعد · المشاريع · التعبئة · الاستفسارات · العروض · الخطة،
 // والإعدادات من صورة الحساب.
 
 import { ApiError, firstName, getSession, refreshProfile, setRefresher } from "../shared/api.js";
@@ -9,6 +9,7 @@ import { mountChat } from "./views/chat.js";
 import { mountFill } from "./views/fill.js";
 import { mountInquiries } from "./views/inquiries.js";
 import { mountOffers } from "./views/offers.js";
+import { mountPlan } from "./views/plan.js";
 import { mountLogin } from "./views/login.js";
 import { mountProjects } from "./views/projects.js";
 import { mountSettings } from "./views/settings.js";
@@ -27,6 +28,7 @@ const TABS = [
   { id: "fill", label: "التعبئة", icon: "fill" },
   { id: "inquiries", label: "الاستفسارات", icon: "messages" },
   { id: "offers", label: "العروض", icon: "inbox" },
+  { id: "plan", label: "الخطة", icon: "calendar" },
 ];
 
 const state = {
@@ -229,7 +231,7 @@ function renderShell() {
   root.appendChild(main);
   root.appendChild(h("div", { id: "snack", class: "snack" }));
 
-  const mounts = { chat: mountChat, projects: mountProjects, fill: mountFill, inquiries: mountInquiries, offers: mountOffers, settings: mountSettings };
+  const mounts = { chat: mountChat, projects: mountProjects, fill: mountFill, inquiries: mountInquiries, offers: mountOffers, plan: mountPlan, settings: mountSettings };
   current = mounts[state.view](main, app);
 }
 

@@ -14,6 +14,9 @@ var TNF_UI = (function () {
     settings: "tanfeethSettings",
     prefs: "tanfeethPrefs",
     inquiries: "tanfeethInquirySync",
+    plan: "tanfeethAnnualPlan",
+    planCursor: "tanfeethPlanCursor",
+    planLog: "tanfeethPlanFillLog",
   };
   const DEFAULT_SETTINGS = { enabled: true, autoFill: true, showOverlay: true, fillCriteria: true };
   const MAX_AGE_MS = 2 * 60 * 60 * 1000;
@@ -33,6 +36,9 @@ var TNF_UI = (function () {
     list: ["m3 17 2 2 4-4", "m3 7 2 2 4-4", "M13 6h8", "M13 12h8", "M13 18h8"],
     messages: ["M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z", "M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"],
     copy: ["M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"],
+    chevronRight: ["m9 18 6-6-6-6"],
+    chevronLeft: ["m15 18-6-6 6-6"],
+    calendar: ["M8 2v4", "M16 2v4", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M3 10h18"],
     pen: ["M12 20h9", "M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"],
   };
 

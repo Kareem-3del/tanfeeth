@@ -5,6 +5,8 @@
 // • يفتح اللوحة من زر داخل الصفحة، ويفتح تبويب اعتماد بعد الالتقاط.
 // • استفسارات الموردين: سكربت اعتماد يرسل الصفوف المقروءة، والخلفية وحدها تنادي
 //   الخادم برمزها (TNF_INQ_MATCH / TNF_INQ_SYNC / TNF_INQ_INJECTED).
+// • الخطة السنوية: سكربت صفحة الخطة في اعتماد يطلب ملف Excel لخطة بمعرّفها فقط
+//   (TNF_PLAN_XLSX) — المسار يُبنى هنا.
 
 import { apiGet, apiPost, authFetch, getSession, refreshDirect } from "./shared/api.js";
 import { ETIMAD_ADD_TENDER_URL, ETIMAD_ORIGIN, KEYS } from "./shared/config.js";
@@ -164,6 +166,23 @@ async function etimadFile(competitionId, kind) {
   };
 }
 
+/** ملف «نموذج نشر الخطة على منصة اعتماد» (xlsx) لخطة — GET /annual-plans/:id/etimad-export?format=xlsx. */
+async function planXlsx(planId) {
+  const res = await authFetch("/annual-plans/" + encodeURIComponent(planId) + "/etimad-export?format=xlsx", { method: "GET" });
+  if (res.status === 404) return { ok: false, status: 404, message: "تصدير الخطة لاعتماد غير متاح على هذا الخادم بعد." };
+  if (!res.ok) {
+    return { ok: false, status: res.status, message: res.status === 403 ? "لا صلاحية لقراءة الخطة" : "تعذر تجهيز ملف Excel (" + res.status + ")" };
+  }
+  const buffer = await res.arrayBuffer();
+  return {
+    ok: true,
+    name: fileNameOf(res.headers.get("content-disposition"), "خطة-المشتريات-نموذج-اعتماد.xlsx"),
+    mime: res.headers.get("content-type") || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    size: buffer.byteLength,
+    base64: toBase64(buffer),
+  };
+}
+
 chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   if (!message || typeof message.type !== "string") return false;
 
@@ -278,6 +297,19 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         return false;
       }
       etimadFile(id, kind).then(sendResponse, function (err) {
+        sendResponse(inquiryError(err));
+      });
+      return true;
+    }
+
+    case "TNF_PLAN_XLSX": {
+      if (!fromEtimad(sender)) return false;
+      const id = String(message.planId || "");
+      if (!UUID_RE.test(id)) {
+        sendResponse({ ok: false, code: "NO_PLAN", message: "لا نعرف خطة تنفيذ لهذه الصفحة — اختر الخطة من تبويب «الخطة»." });
+        return false;
+      }
+      planXlsx(id).then(sendResponse, function (err) {
         sendResponse(inquiryError(err));
       });
       return true;

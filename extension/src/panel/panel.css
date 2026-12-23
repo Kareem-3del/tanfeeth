@@ -216,7 +216,7 @@ button:disabled { cursor: default; }
 .seg-btn:hover { color: var(--ink); }
 .seg-btn.is-on { background: var(--paper); color: var(--green-ink); box-shadow: 0 1px 2px rgba(15, 21, 20, 0.06); outline: 1px solid var(--line); outline-offset: -1px; }
 .seg-dot { position: absolute; top: 7px; inset-inline-end: 12px; width: 7px; height: 7px; border-radius: 999px; background: var(--leaf); }
-/* خمسة تبويبات لا تتسع بأسمائها في اللوحة الضيقة: اسمُ النشط وحده، والبقية أيقونات بتلميح. */
+/* ستة تبويبات لا تتسع بأسمائها في اللوحة الضيقة: اسمُ النشط وحده، والبقية أيقونات بتلميح. */
 @media (max-width: 460px) {
   .seg:not(.seg-sm) .seg-btn:not(.is-on) > span { display: none; }
   .seg:not(.seg-sm) .seg-btn { flex: 0 0 auto; padding: 0 12px; }
@@ -490,3 +490,15 @@ button:disabled { cursor: default; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .snack-in { background: #253331; } }
 .snack-in .i { margin-top: 2px; color: #9ED9A6; }
 .snack-in.tone-danger .i { color: #F2A48F; }
+
+/* ─────────────────────────────────────────────────── الخطة السنوية ── */
+
+.plan-h { margin-top: 4px; }
+.plan-rows { width: 100%; border-collapse: collapse; font-size: 12px; }
+.plan-rows th { text-align: start; font-weight: 600; color: var(--muted); padding: 8px 10px; background: var(--mist); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.plan-rows td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.plan-rows td:first-child, .plan-rows td:nth-child(4) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plan-rows tbody tr { cursor: pointer; transition: background-color 160ms var(--ease); }
+.plan-rows tbody tr:hover { background: var(--mist); }
+.plan-rows tbody tr.is-on { background: var(--mint); box-shadow: inset 3px 0 0 var(--green); }
+.plan-rows tbody tr:last-child td { border-bottom: 0; }

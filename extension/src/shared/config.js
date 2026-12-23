@@ -43,6 +43,9 @@ export const KEYS = {
   log: "tanfeethFillLog",
   settings: "tanfeethSettings",
   inquiries: "tanfeethInquirySync",
+  plan: "tanfeethAnnualPlan", // { planId, serverId, payload (etimad-fill-payload), savedAt }
+  planCursor: "tanfeethPlanCursor", // { planId, index } — البند المعروض في شريط اعتماد
+  planLog: "tanfeethPlanFillLog", // { planId, index, at, results[] } — آخر تعبئة بند
 };
 
 export const DEFAULT_SETTINGS = {
@@ -54,6 +57,9 @@ export const DEFAULT_SETTINGS = {
 
 /** الحمولة صالحة ساعتين من لحظة تجهيزها. */
 export const MAX_AGE_MS = 2 * 60 * 60 * 1000;
+
+/** حمولة الخطة السنوية صالحة ١٢ ساعة من generatedAt. */
+export const PLAN_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
 export const ETIMAD_ORIGIN = "https://tenders.etimad.sa";
 export const ETIMAD_ADD_TENDER_URL = ETIMAD_ORIGIN + "/Tender/AddTender";

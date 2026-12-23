@@ -204,6 +204,28 @@ export async function apiUpload(path, form, signal) {
   return res.json();
 }
 
+/** اسم الملف من Content-Disposition (RFC 5987 أولًا). */
+export function fileNameFrom(disposition, fallback) {
+  const star = /filename\*=UTF-8''([^;]+)/i.exec(disposition || "");
+  if (star) {
+    try {
+      return decodeURIComponent(star[1]);
+    } catch (_e) {
+      /* ignore */
+    }
+  }
+  const plain = /filename="?([^";]+)"?/i.exec(disposition || "");
+  return plain ? plain[1] : fallback;
+}
+
+/** ملف موثق كـ Blob مع اسمه (التنزيل من اللوحة بلا صلاحية downloads). */
+export async function apiFile(path, fallbackName, signal) {
+  const res = await authFetch(path, { method: "GET", signal });
+  if (!res.ok) throw await readError(res);
+  const blob = await res.blob();
+  return { blob, name: fileNameFrom(res.headers.get("content-disposition"), fallbackName) };
+}
+
 /** يحدث الملف والصلاحيات المخزنة (الاسم قد يتغير من البوابة). */
 export async function refreshProfile() {
   const user = await apiGet("/auth/me");
